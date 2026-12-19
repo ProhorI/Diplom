@@ -1,12 +1,18 @@
-import fs from 'fs';
-import { BaseSource } from './basesource.js';
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.makeFileSource = makeFileSource;
+const fs_1 = __importDefault(require("fs"));
+const basesource_js_1 = require("./basesource.js");
 /**
  * @param {number} fd
  * @returns {Promise<void>}
  */
 function closeAsync(fd) {
     return new Promise((resolve, reject) => {
-        fs.close(fd, (err) => {
+        fs_1.default.close(fd, (err) => {
             if (err) {
                 reject(err);
             }
@@ -24,7 +30,7 @@ function closeAsync(fd) {
  */
 function openAsync(path, flags, mode = undefined) {
     return new Promise((resolve, reject) => {
-        fs.open(path, flags, mode, (err, fd) => {
+        fs_1.default.open(path, flags, mode, (err, fd) => {
             if (err) {
                 reject(err);
             }
@@ -44,7 +50,7 @@ function openAsync(path, flags, mode = undefined) {
  */
 function readAsync(fd, buffer, offset, length, position) {
     return new Promise((resolve, reject) => {
-        fs.read(fd, buffer, offset, length, position, (err, bytesRead, outBuffer) => {
+        fs_1.default.read(fd, buffer, offset, length, position, (err, bytesRead, outBuffer) => {
             if (err) {
                 reject(err);
             }
@@ -54,7 +60,7 @@ function readAsync(fd, buffer, offset, length, position) {
         });
     });
 }
-class FileSource extends BaseSource {
+class FileSource extends basesource_js_1.BaseSource {
     /**
      * @param {string} path
      */
@@ -84,7 +90,8 @@ class FileSource extends BaseSource {
     }
 }
 /** @param {string} path */
-export function makeFileSource(path) {
+function makeFileSource(path) {
     return new FileSource(path);
 }
+//# sourceMappingURL=file.js.map
 //# sourceMappingURL=file.js.map

@@ -1,9 +1,16 @@
-import { parseByteRanges, parseContentRange, parseContentType } from './httputils.js';
-import { BaseSource } from './basesource.js';
-import { BlockedSource } from './blockedsource.js';
-import { FetchClient } from './client/fetch.js';
-import { XHRClient } from './client/xhr.js';
-import { HttpClient } from './client/http.js';
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.makeFetchSource = makeFetchSource;
+exports.makeXHRSource = makeXHRSource;
+exports.makeHttpSource = makeHttpSource;
+exports.makeCustomSource = makeCustomSource;
+exports.makeRemoteSource = makeRemoteSource;
+const httputils_js_1 = require("./httputils.js");
+const basesource_js_1 = require("./basesource.js");
+const blockedsource_js_1 = require("./blockedsource.js");
+const fetch_js_1 = require("./client/fetch.js");
+const xhr_js_1 = require("./client/xhr.js");
+const http_js_1 = require("./client/http.js");
 /**
  * @typedef {Object} RemoteSourceOptions
  * @property {Record<string, string>} [headers={}] Additional headers to add to each request
@@ -16,7 +23,7 @@ import { HttpClient } from './client/http.js';
  * @property {number} [blockSize] Block size for a BlockedSource. When not set, no blocking will be applied.
  * @property {number} [cacheSize=100] The number of blocks to cache.
  */
-class RemoteSource extends BaseSource {
+class RemoteSource extends basesource_js_1.BaseSource {
     /**
      * @param {import("../geotiff.js").BaseClient} client
      * @param {RemoteSourceOptions} options
@@ -72,14 +79,14 @@ class RemoteSource extends BaseSource {
             throw new Error('Error fetching data.');
         }
         else if (response.status === 206) {
-            const { type, params } = parseContentType(response.getHeader('content-type'));
+            const { type, params } = (0, httputils_js_1.parseContentType)(response.getHeader('content-type'));
             if (type === 'multipart/byteranges') {
-                const byteRanges = parseByteRanges(await response.getData(), params.boundary);
+                const byteRanges = (0, httputils_js_1.parseByteRanges)(await response.getData(), params.boundary);
                 this._fileSize = byteRanges[0].fileSize || null;
                 return byteRanges;
             }
             const data = await response.getData();
-            const { start, end, total } = parseContentRange(response.getHeader('content-range'));
+            const { start, end, total } = (0, httputils_js_1.parseContentRange)(response.getHeader('content-range'));
             this._fileSize = total || null;
             /** @type {import('./basesource.js').SliceWithData[]} */
             const first = [{
@@ -130,7 +137,7 @@ class RemoteSource extends BaseSource {
         }
         else if (response.status === 206) {
             const data = await response.getData();
-            const { total } = parseContentRange(response.getHeader('content-range'));
+            const { total } = (0, httputils_js_1.parseContentRange)(response.getHeader('content-range'));
             this._fileSize = total || null;
             return {
                 data,
@@ -164,15 +171,15 @@ function maybeWrapInBlockedSource(source, { blockSize, cacheSize }) {
     if (blockSize === undefined) {
         return source;
     }
-    return new BlockedSource(source, { blockSize, cacheSize });
+    return new blockedsource_js_1.BlockedSource(source, { blockSize, cacheSize });
 }
 /**
  * @param {string} url
  * @param {RemoteSourceOptions & BlockedSourceOptions & { credentials?: RequestCredentials}} [param1]
  * @returns {BaseSource}
  */
-export function makeFetchSource(url, { headers = {}, credentials, maxRanges = 0, allowFullFile = false, ...blockOptions } = {}) {
-    const client = new FetchClient(url, credentials);
+function makeFetchSource(url, { headers = {}, credentials, maxRanges = 0, allowFullFile = false, ...blockOptions } = {}) {
+    const client = new fetch_js_1.FetchClient(url, credentials);
     const source = new RemoteSource(client, { headers, maxRanges, allowFullFile });
     return maybeWrapInBlockedSource(source, blockOptions);
 }
@@ -181,8 +188,8 @@ export function makeFetchSource(url, { headers = {}, credentials, maxRanges = 0,
  * @param {RemoteSourceOptions & BlockedSourceOptions} [param1]
  * @returns {BaseSource}
  */
-export function makeXHRSource(url, { headers = {}, maxRanges = 0, allowFullFile = false, ...blockOptions } = {}) {
-    const client = new XHRClient(url);
+function makeXHRSource(url, { headers = {}, maxRanges = 0, allowFullFile = false, ...blockOptions } = {}) {
+    const client = new xhr_js_1.XHRClient(url);
     const source = new RemoteSource(client, { headers, maxRanges, allowFullFile });
     return maybeWrapInBlockedSource(source, blockOptions);
 }
@@ -191,8 +198,8 @@ export function makeXHRSource(url, { headers = {}, maxRanges = 0, allowFullFile 
  * @param {RemoteSourceOptions & BlockedSourceOptions} [param1]
  * @returns {BaseSource}
  */
-export function makeHttpSource(url, { headers = {}, maxRanges = 0, allowFullFile = false, ...blockOptions } = {}) {
-    const client = new HttpClient(url);
+function makeHttpSource(url, { headers = {}, maxRanges = 0, allowFullFile = false, ...blockOptions } = {}) {
+    const client = new http_js_1.HttpClient(url);
     const source = new RemoteSource(client, { headers, maxRanges, allowFullFile });
     return maybeWrapInBlockedSource(source, blockOptions);
 }
@@ -201,7 +208,7 @@ export function makeHttpSource(url, { headers = {}, maxRanges = 0, allowFullFile
  * @param {RemoteSourceOptions & BlockedSourceOptions} [param1]
  * @returns {BaseSource}
  */
-export function makeCustomSource(client, { headers = {}, maxRanges = 0, allowFullFile = false, ...blockOptions } = {}) {
+function makeCustomSource(client, { headers = {}, maxRanges = 0, allowFullFile = false, ...blockOptions } = {}) {
     const source = new RemoteSource(client, { headers, maxRanges, allowFullFile });
     return maybeWrapInBlockedSource(source, blockOptions);
 }
@@ -210,7 +217,7 @@ export function makeCustomSource(client, { headers = {}, maxRanges = 0, allowFul
  * @param {string} url
  * @param {RemoteSourceOptions & BlockedSourceOptions} options
  */
-export function makeRemoteSource(url, { forceXHR = false, ...clientOptions } = {}) {
+function makeRemoteSource(url, { forceXHR = false, ...clientOptions } = {}) {
     if (typeof fetch === 'function' && !forceXHR) {
         return makeFetchSource(url, clientOptions);
     }
@@ -219,4 +226,5 @@ export function makeRemoteSource(url, { forceXHR = false, ...clientOptions } = {
     }
     return makeHttpSource(url, clientOptions);
 }
+//# sourceMappingURL=remote.js.map
 //# sourceMappingURL=remote.js.map

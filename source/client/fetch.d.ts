@@ -4,7 +4,7 @@ export class FetchClient extends BaseClient {
      * @param {RequestCredentials} [credentials]
      */
     constructor(url: string, credentials?: RequestCredentials);
-    credentials: RequestCredentials | undefined;
+    credentials: any;
     /**
      * @param {RequestInit} [options={}]
      * @returns {Promise<FetchResponse>}

@@ -1,10 +1,13 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.BaseSource = void 0;
 /**
  * @typedef {Object} Slice
  * @property {number} offset
  * @property {number} length
  */
 /** @typedef {Slice & {data: ArrayBufferLike}} SliceWithData */
-export class BaseSource {
+class BaseSource {
     /**
      * @param {Array<Slice>} slices
      * @param {AbortSignal} [signal]
@@ -32,4 +35,6 @@ export class BaseSource {
         // no-op by default
     }
 }
+exports.BaseSource = BaseSource;
+//# sourceMappingURL=basesource.js.map
 //# sourceMappingURL=basesource.js.map

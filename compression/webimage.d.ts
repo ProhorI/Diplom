@@ -6,7 +6,7 @@
  */
 export default class WebImageDecoder extends BaseDecoder {
     /** @param {ArrayBuffer} buffer */
-    decodeBlock(buffer: ArrayBuffer): Promise<ArrayBuffer>;
+    decodeBlock(buffer: ArrayBuffer): Promise<any>;
 }
 import BaseDecoder from './basedecoder.js';
 //# sourceMappingURL=webimage.d.ts.map

@@ -1,5 +1,10 @@
-import BaseDecoder from './basedecoder.js';
-export default class PackbitsDecoder extends BaseDecoder {
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const basedecoder_js_1 = __importDefault(require("./basedecoder.js"));
+class PackbitsDecoder extends basedecoder_js_1.default {
     /** @param {ArrayBuffer} buffer */
     decodeBlock(buffer) {
         const dataView = new DataView(buffer);
@@ -24,4 +29,6 @@ export default class PackbitsDecoder extends BaseDecoder {
         return new Uint8Array(out).buffer;
     }
 }
+exports.default = PackbitsDecoder;
+//# sourceMappingURL=packbits.js.map
 //# sourceMappingURL=packbits.js.map

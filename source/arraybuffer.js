@@ -1,6 +1,9 @@
-import { BaseSource } from './basesource.js';
-import { AbortError } from '../utils.js';
-class ArrayBufferSource extends BaseSource {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.makeBufferSource = makeBufferSource;
+const basesource_js_1 = require("./basesource.js");
+const utils_js_1 = require("../utils.js");
+class ArrayBufferSource extends basesource_js_1.BaseSource {
     /**
      * @param {ArrayBuffer} arrayBuffer
      */
@@ -15,7 +18,7 @@ class ArrayBufferSource extends BaseSource {
      */
     fetchSlice(slice, signal) {
         if (signal && signal.aborted) {
-            throw new AbortError('Request aborted');
+            throw new utils_js_1.AbortError('Request aborted');
         }
         return Promise.resolve({
             data: this.arrayBuffer.slice(slice.offset, slice.offset + slice.length),
@@ -25,7 +28,8 @@ class ArrayBufferSource extends BaseSource {
     }
 }
 /** @param {ArrayBuffer} arrayBuffer */
-export function makeBufferSource(arrayBuffer) {
+function makeBufferSource(arrayBuffer) {
     return new ArrayBufferSource(arrayBuffer);
 }
+//# sourceMappingURL=arraybuffer.js.map
 //# sourceMappingURL=arraybuffer.js.map

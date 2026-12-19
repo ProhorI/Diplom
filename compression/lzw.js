@@ -1,4 +1,9 @@
-import BaseDecoder from './basedecoder.js';
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const basedecoder_js_1 = __importDefault(require("./basedecoder.js"));
 const MIN_BITS = 9;
 const CLEAR_CODE = 256; // clear code
 const EOI_CODE = 257; // end of information
@@ -146,10 +151,12 @@ function decompress(input) {
     }
     return new Uint8Array(result);
 }
-export default class LZWDecoder extends BaseDecoder {
+class LZWDecoder extends basedecoder_js_1.default {
     /** @param {ArrayBuffer} buffer */
     decodeBlock(buffer) {
         return decompress(buffer).buffer;
     }
 }
+exports.default = LZWDecoder;
+//# sourceMappingURL=lzw.js.map
 //# sourceMappingURL=lzw.js.map

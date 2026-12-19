@@ -22,6 +22,7 @@ declare class XHRResponse extends BaseResponse {
     constructor(xhr: XMLHttpRequest, data: ArrayBuffer);
     xhr: XMLHttpRequest;
     data: ArrayBuffer;
+    get status(): any;
 }
 import { BaseResponse } from './base.js';
 export {};

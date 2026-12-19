@@ -1,4 +1,6 @@
-import { applyPredictor } from '../predictor.js';
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const predictor_js_1 = require("../predictor.js");
 /**
  * @typedef {Object} BaseDecoderParameters
  * @property {number} tileWidth
@@ -8,7 +10,7 @@ import { applyPredictor } from '../predictor.js';
  * @property {number} planarConfiguration
  * @property {number} [samplesPerPixel]
  */
-export default class BaseDecoder {
+class BaseDecoder {
     /**
      * @param {BaseDecoderParameters} parameters
      */
@@ -33,9 +35,11 @@ export default class BaseDecoder {
         if (predictor !== 1) {
             const isBitsPerSampleArray = Array.isArray(bitsPerSample) || ArrayBuffer.isView(bitsPerSample);
             const adaptedBitsPerSample = isBitsPerSampleArray ? Array.from(bitsPerSample) : [bitsPerSample];
-            return applyPredictor(decoded, predictor, tileWidth, tileHeight, adaptedBitsPerSample, planarConfiguration);
+            return (0, predictor_js_1.applyPredictor)(decoded, predictor, tileWidth, tileHeight, adaptedBitsPerSample, planarConfiguration);
         }
         return decoded;
     }
 }
+exports.default = BaseDecoder;
+//# sourceMappingURL=basedecoder.js.map
 //# sourceMappingURL=basedecoder.js.map

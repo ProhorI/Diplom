@@ -1,6 +1,9 @@
-import { BaseClient, BaseResponse } from './base.js';
-import { AbortError } from '../../utils.js';
-class XHRResponse extends BaseResponse {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.XHRClient = void 0;
+const base_js_1 = require("./base.js");
+const utils_js_1 = require("../../utils.js");
+class XHRResponse extends base_js_1.BaseResponse {
     /**
      * BaseResponse facade for XMLHttpRequest
      * @param {XMLHttpRequest} xhr
@@ -25,7 +28,7 @@ class XHRResponse extends BaseResponse {
         return this.data;
     }
 }
-export class XHRClient extends BaseClient {
+class XHRClient extends base_js_1.BaseClient {
     /**
      * @param {Object<string, string>} headers
      * @param {AbortSignal} [signal]
@@ -45,7 +48,7 @@ export class XHRClient extends BaseClient {
                 resolve(new XHRResponse(xhr, data));
             };
             xhr.onerror = reject;
-            xhr.onabort = () => reject(new AbortError('Request aborted'));
+            xhr.onabort = () => reject(new utils_js_1.AbortError('Request aborted'));
             xhr.send();
             if (signal) {
                 if (signal.aborted) {
@@ -60,4 +63,6 @@ export class XHRClient extends BaseClient {
         return response;
     }
 }
+exports.XHRClient = XHRClient;
+//# sourceMappingURL=xhr.js.map
 //# sourceMappingURL=xhr.js.map

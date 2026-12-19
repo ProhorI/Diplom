@@ -1,5 +1,8 @@
-import { BaseClient, BaseResponse } from './base.js';
-class FetchResponse extends BaseResponse {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.FetchClient = void 0;
+const base_js_1 = require("./base.js");
+class FetchResponse extends base_js_1.BaseResponse {
     /**
      * BaseResponse facade for fetch API Response
      * @param {Response} response
@@ -26,7 +29,7 @@ class FetchResponse extends BaseResponse {
         return data;
     }
 }
-export class FetchClient extends BaseClient {
+class FetchClient extends base_js_1.BaseClient {
     /**
      * @param {string} url
      * @param {RequestCredentials} [credentials]
@@ -46,4 +49,6 @@ export class FetchClient extends BaseClient {
         return new FetchResponse(response);
     }
 }
+exports.FetchClient = FetchClient;
+//# sourceMappingURL=fetch.js.map
 //# sourceMappingURL=fetch.js.map

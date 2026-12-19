@@ -1,3 +1,42 @@
+"use strict";
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || (function () {
+    var ownKeys = function(o) {
+        ownKeys = Object.getOwnPropertyNames || function (o) {
+            var ar = [];
+            for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
+            return ar;
+        };
+        return ownKeys(o);
+    };
+    return function (mod) {
+        if (mod && mod.__esModule) return mod;
+        var result = {};
+        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
+        __setModuleDefault(result, mod);
+        return result;
+    };
+})();
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.addDecoder = addDecoder;
+exports.getDecoderParameters = getDecoderParameters;
+exports.getDecoder = getDecoder;
+exports.preferWorker = preferWorker;
 /** @import BaseDecoder, {BaseDecoderParameters} from "./basedecoder.js" */
 /**
  * @typedef {Object} RegistryEntry
@@ -34,7 +73,7 @@ async function defaultDecoderParameterFn(fileDirectory) {
  * @param {function(import("../imagefiledirectory.js").ImageFileDirectory):Promise<BaseDecoderParameters>} decoderParameterFn
  * @param {boolean} preferWorker_ Whether to prefer running the decoder in a worker
  */
-export function addDecoder(cases, importFn, decoderParameterFn = defaultDecoderParameterFn, preferWorker_ = true) {
+function addDecoder(cases, importFn, decoderParameterFn = defaultDecoderParameterFn, preferWorker_ = true) {
     if (!Array.isArray(cases)) {
         cases = [cases]; // eslint-disable-line no-param-reassign
     }
@@ -47,7 +86,7 @@ export function addDecoder(cases, importFn, decoderParameterFn = defaultDecoderP
  * @param {number|undefined} compression
  * @param {import('../imagefiledirectory.js').ImageFileDirectory} fileDirectory
  */
-export async function getDecoderParameters(compression, fileDirectory) {
+async function getDecoderParameters(compression, fileDirectory) {
     if (!registry.has(compression)) {
         throw new Error(`Unknown compression method identifier: ${compression}`);
     }
@@ -60,7 +99,7 @@ export async function getDecoderParameters(compression, fileDirectory) {
  * @param {BaseDecoderParameters} decoderParameters the parameters for the decoder
  * @returns {Promise<import('./basedecoder.js').default>}
  */
-export async function getDecoder(compression, decoderParameters) {
+async function getDecoder(compression, decoderParameters) {
     if (!registry.has(compression)) {
         throw new Error(`Unknown compression method identifier: ${compression}`);
     }
@@ -73,7 +112,7 @@ export async function getDecoder(compression, decoderParameters) {
  * @param {number|undefined} compression the compression method identifier
  * @returns {boolean}
  */
-export function preferWorker(compression) {
+function preferWorker(compression) {
     if (!registry.has(compression)) {
         throw new Error(`Unknown compression method identifier: ${compression}`);
     }
@@ -83,13 +122,13 @@ const defaultDecoderDefinitions = [
     // No compression
     {
         cases: [undefined, 1],
-        importFn: () => import('./raw.js').then((m) => m.default),
+        importFn: () => Promise.resolve().then(() => __importStar(require('./raw.js'))).then((m) => m.default),
         preferWorker: false,
     },
     // LZW
     {
         cases: 5,
-        importFn: () => import('./lzw.js').then((m) => m.default),
+        importFn: () => Promise.resolve().then(() => __importStar(require('./lzw.js'))).then((m) => m.default),
     },
     // Old-style JPEG
     {
@@ -101,7 +140,7 @@ const defaultDecoderDefinitions = [
     // JPEG
     {
         cases: 7,
-        importFn: () => import('./jpeg.js').then((m) => m.default),
+        importFn: () => Promise.resolve().then(() => __importStar(require('./jpeg.js'))).then((m) => m.default),
         /**
          * @param {import("../imagefiledirectory.js").ImageFileDirectory} fileDirectory
          */
@@ -115,18 +154,17 @@ const defaultDecoderDefinitions = [
     // Deflate / Adobe Deflate
     {
         cases: [8, 32946],
-        importFn: () => import('./deflate.js').then((m) => m.default),
+        importFn: () => Promise.resolve().then(() => __importStar(require('./deflate.js'))).then((m) => m.default),
     },
     // PackBits
     {
         cases: 32773,
-        importFn: () => import('./packbits.js').then((m) => m.default),
+        importFn: () => Promise.resolve().then(() => __importStar(require('./packbits.js'))).then((m) => m.default),
     },
     // LERC
     {
         cases: 34887,
-        importFn: () => import('./lerc.js')
-            .then(async (m) => {
+        importFn: () => Promise.resolve().then(() => __importStar(require('./lerc.js'))).then(async (m) => {
             await m.zstd.init();
             return m;
         })
@@ -144,8 +182,7 @@ const defaultDecoderDefinitions = [
     // zstd
     {
         cases: 50000,
-        importFn: () => import('./zstd.js')
-            .then(async (m) => {
+        importFn: () => Promise.resolve().then(() => __importStar(require('./zstd.js'))).then(async (m) => {
             await m.zstd.init();
             return m;
         })
@@ -154,7 +191,7 @@ const defaultDecoderDefinitions = [
     // WebP Images
     {
         cases: 50001,
-        importFn: () => import('./webimage.js').then((m) => m.default),
+        importFn: () => Promise.resolve().then(() => __importStar(require('./webimage.js'))).then((m) => m.default),
         /**
          * @param {import("../imagefiledirectory.js").ImageFileDirectory} fileDirectory
          */
@@ -172,4 +209,5 @@ for (const decoderDefinition of defaultDecoderDefinitions) {
     const { cases, importFn, decoderParameterFn, preferWorker: preferWorker_ } = decoderDefinition;
     addDecoder(cases, importFn, decoderParameterFn, preferWorker_);
 }
+//# sourceMappingURL=index.js.map
 //# sourceMappingURL=index.js.map

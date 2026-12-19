@@ -1,4 +1,9 @@
-import BaseDecoder from './basedecoder.js';
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const basedecoder_js_1 = __importDefault(require("./basedecoder.js"));
 /* -*- tab-width: 2; indent-tabs-mode: nil; c-basic-offset: 2 -*- /
 /* vim: set shiftwidth=2 tabstop=2 autoindent cindent expandtab: */
 /*
@@ -1041,7 +1046,7 @@ class JpegStreamReader {
         return out;
     }
 }
-export default class JpegDecoder extends BaseDecoder {
+class JpegDecoder extends basedecoder_js_1.default {
     /**
      * @param {import('./basedecoder.js').BaseDecoderParameters & { JPEGTables?: Uint8Array }} parameters
      */
@@ -1059,4 +1064,6 @@ export default class JpegDecoder extends BaseDecoder {
         return this.reader.getResult().buffer;
     }
 }
+exports.default = JpegDecoder;
+//# sourceMappingURL=jpeg.js.map
 //# sourceMappingURL=jpeg.js.map

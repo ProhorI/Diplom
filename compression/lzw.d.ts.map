@@ -1,1 +1,1 @@
-{"version":3,"file":"lzw.d.ts","sourceRoot":"","sources":["../../src/compression/lzw.js"],"names":[],"mappings":"AAwJA;IACE,kCAAkC;IAClC,oBADY,WAAW,eAGtB;CACF;wBA7JuB,kBAAkB"}
+{"version":3,"file":"lzw.d.ts","sourceRoot":"","sources":["../../dist-module/compression/lzw.js"],"names":[],"mappings":"AAoJA;IACI,kCAAkC;IAClC,oBADY,WAAW,eAGtB;CACJ;wBAzJuB,kBAAkB"}

@@ -1,9 +1,15 @@
-import http from 'http';
-import https from 'https';
-import urlMod from 'url';
-import { BaseClient, BaseResponse } from './base.js';
-import { AbortError } from '../../utils.js';
-class HttpResponse extends BaseResponse {
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.HttpClient = void 0;
+const http_1 = __importDefault(require("http"));
+const https_1 = __importDefault(require("https"));
+const url_1 = __importDefault(require("url"));
+const base_js_1 = require("./base.js");
+const utils_js_1 = require("../../utils.js");
+class HttpResponse extends base_js_1.BaseResponse {
     /**
      * BaseResponse facade for node HTTP/HTTPS API Response
      * @param {import('http').IncomingMessage} response
@@ -30,12 +36,12 @@ class HttpResponse extends BaseResponse {
         return data;
     }
 }
-export class HttpClient extends BaseClient {
+class HttpClient extends base_js_1.BaseClient {
     /** @param {string} url */
     constructor(url) {
         super(url);
-        this.parsedUrl = urlMod.parse(this.url);
-        this.httpApi = (this.parsedUrl.protocol === 'http:' ? http : https);
+        this.parsedUrl = url_1.default.parse(this.url);
+        this.httpApi = (this.parsedUrl.protocol === 'http:' ? http_1.default : https_1.default);
     }
     /**
      * @param {Object<string, string>} headers
@@ -67,9 +73,9 @@ export class HttpClient extends BaseClient {
             request.on('error', reject);
             if (signal) {
                 if (signal.aborted) {
-                    request.destroy(new AbortError('Request aborted'));
+                    request.destroy(new utils_js_1.AbortError('Request aborted'));
                 }
-                signal.addEventListener('abort', () => request.destroy(new AbortError('Request aborted')));
+                signal.addEventListener('abort', () => request.destroy(new utils_js_1.AbortError('Request aborted')));
             }
         });
     }
@@ -78,4 +84,6 @@ export class HttpClient extends BaseClient {
         return response;
     }
 }
+exports.HttpClient = HttpClient;
+//# sourceMappingURL=http.js.map
 //# sourceMappingURL=http.js.map

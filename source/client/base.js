@@ -1,4 +1,7 @@
-export class BaseResponse {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.BaseClient = exports.BaseResponse = void 0;
+class BaseResponse {
     /**
      * Returns whether the response has an ok'ish status code
      */
@@ -27,7 +30,8 @@ export class BaseResponse {
         throw new Error('not implemented');
     }
 }
-export class BaseClient {
+exports.BaseResponse = BaseResponse;
+class BaseClient {
     /** @param {string} url */
     constructor(url) {
         this.url = url;
@@ -41,4 +45,6 @@ export class BaseClient {
         throw new Error('request is not implemented');
     }
 }
+exports.BaseClient = BaseClient;
+//# sourceMappingURL=base.js.map
 //# sourceMappingURL=base.js.map

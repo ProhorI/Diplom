@@ -1,5 +1,8 @@
-import { BaseSource } from './basesource.js';
-class FileReaderSource extends BaseSource {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.makeFileReaderSource = makeFileReaderSource;
+const basesource_js_1 = require("./basesource.js");
+class FileReaderSource extends basesource_js_1.BaseSource {
     /**
      * @param {Blob} file
      */
@@ -35,7 +38,8 @@ class FileReaderSource extends BaseSource {
  * @param {Blob} file The file or blob to read from.
  * @returns {FileReaderSource} The constructed source
  */
-export function makeFileReaderSource(file) {
+function makeFileReaderSource(file) {
     return new FileReaderSource(file);
 }
+//# sourceMappingURL=filereader.js.map
 //# sourceMappingURL=filereader.js.map

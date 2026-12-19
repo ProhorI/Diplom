@@ -1,6 +1,12 @@
-import QuickLRU from 'quick-lru';
-import { AbortError, AggregateError, wait, zip } from '../utils.js';
-import { BaseSource } from './basesource.js';
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.BlockedSource = void 0;
+const quick_lru_1 = __importDefault(require("quick-lru"));
+const utils_js_1 = require("../utils.js");
+const basesource_js_1 = require("./basesource.js");
 class Block {
     /**
      *
@@ -33,7 +39,7 @@ class BlockGroup {
         this.blockIds = blockIds;
     }
 }
-export class BlockedSource extends BaseSource {
+class BlockedSource extends basesource_js_1.BaseSource {
     /**
      *
      * @param {BaseSource} source The underlying source that shall be blocked and cached
@@ -45,7 +51,7 @@ export class BlockedSource extends BaseSource {
         super();
         this.source = source;
         this.blockSize = blockSize;
-        this.blockCache = new QuickLRU({
+        this.blockCache = new quick_lru_1.default({
             maxSize: cacheSize,
             onEviction: (blockId, block) => {
                 this.evictedBlocks.set(blockId, block);
@@ -92,7 +98,7 @@ export class BlockedSource extends BaseSource {
             }
         }
         // allow additional block requests to accumulate
-        await wait();
+        await (0, utils_js_1.wait)();
         this.fetchBlocks(signal);
         // Gather all of the new requests that this fetch call is contributing to `fetch`.
         const missingRequests = [];
@@ -125,15 +131,15 @@ export class BlockedSource extends BaseSource {
         }
         // throw an  abort error
         if (signal && signal.aborted) {
-            throw new AbortError('Request was aborted');
+            throw new utils_js_1.AbortError('Request was aborted');
         }
         const blocks = allBlockIds.map((id) => this.blockCache.get(id) || this.evictedBlocks.get(id));
         const failedBlocks = blocks.filter((i) => !i);
         if (failedBlocks.length) {
-            throw new AggregateError(failedBlocks, 'Request failed');
+            throw new utils_js_1.AggregateError(failedBlocks, 'Request failed');
         }
         // create a final Map, with all required blocks for this request to satisfy
-        const requiredBlocks = new Map(zip(allBlockIds, blocks));
+        const requiredBlocks = new Map((0, utils_js_1.zip)(allBlockIds, blocks));
         // TODO: satisfy each slice
         return this.readSliceData(slices, requiredBlocks);
     }
@@ -163,7 +169,7 @@ export class BlockedSource extends BaseSource {
                             this.abortedBlockIds.delete(blockId);
                         }
                         catch (err) {
-                            if (err instanceof AbortError && err.name === 'AbortError') {
+                            if (err instanceof utils_js_1.AbortError && err.name === 'AbortError') {
                                 // store the signal here, we need it to determine later if an
                                 // error was caused by this signal
                                 err.signal = signal;
@@ -255,4 +261,6 @@ export class BlockedSource extends BaseSource {
         });
     }
 }
+exports.BlockedSource = BlockedSource;
+//# sourceMappingURL=blockedsource.js.map
 //# sourceMappingURL=blockedsource.js.map

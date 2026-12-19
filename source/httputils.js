@@ -1,3 +1,8 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.parseContentType = parseContentType;
+exports.parseContentRange = parseContentRange;
+exports.parseByteRanges = parseByteRanges;
 const CRLFCRLF = '\r\n\r\n';
 /**
  * Shim for 'Object.fromEntries'
@@ -38,7 +43,7 @@ function parseHeaders(text) {
  * @returns {{type: string|null, params: Record<string, string>}}
  *     the parsed content type with the fields: type and params
  */
-export function parseContentType(rawContentType) {
+function parseContentType(rawContentType) {
     if (!rawContentType) {
         return { type: null, params: {} };
     }
@@ -51,7 +56,7 @@ export function parseContentType(rawContentType) {
  * @param {string|undefined} rawContentRange the raw string to parse from
  * @returns {{start: number, end: number, total: number}} the parsed parts
  */
-export function parseContentRange(rawContentRange) {
+function parseContentRange(rawContentRange) {
     let start = NaN;
     let end = NaN;
     let total = NaN;
@@ -72,7 +77,7 @@ export function parseContentRange(rawContentRange) {
  * @returns {Array<{headers: Record<string, string>, data: ArrayBuffer, offset: number, length: number, fileSize: number}>}
  *     the parsed byteranges
  */
-export function parseByteRanges(responseArrayBuffer, boundary) {
+function parseByteRanges(responseArrayBuffer, boundary) {
     let offset = -1;
     const decoder = new TextDecoder('ascii');
     const out = [];
@@ -123,4 +128,5 @@ export function parseByteRanges(responseArrayBuffer, boundary) {
     }
     return out;
 }
+//# sourceMappingURL=httputils.js.map
 //# sourceMappingURL=httputils.js.map

@@ -1,11 +1,16 @@
-import BaseDecoder from './basedecoder.js';
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const basedecoder_js_1 = __importDefault(require("./basedecoder.js"));
 /**
  * class WebImageDecoder
  *
  * This decoder uses the browsers image decoding facilities to read image
  * formats like WebP when supported.
  */
-export default class WebImageDecoder extends BaseDecoder {
+class WebImageDecoder extends basedecoder_js_1.default {
     /**
      * @param {import('./basedecoder.js').BaseDecoderParameters} parameters
      */
@@ -57,4 +62,6 @@ export default class WebImageDecoder extends BaseDecoder {
         }
     }
 }
+exports.default = WebImageDecoder;
+//# sourceMappingURL=webimage.js.map
 //# sourceMappingURL=webimage.js.map
