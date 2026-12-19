@@ -1,28 +1,80 @@
+"use strict";
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || (function () {
+    var ownKeys = function(o) {
+        ownKeys = Object.getOwnPropertyNames || function (o) {
+            var ar = [];
+            for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
+            return ar;
+        };
+        return ownKeys(o);
+    };
+    return function (mod) {
+        if (mod && mod.__esModule) return mod;
+        var result = {};
+        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
+        __setModuleDefault(result, mod);
+        return result;
+    };
+})();
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.BaseResponse = exports.BaseClient = exports.GeoTIFFImage = exports.Pool = exports.MultiGeoTIFF = exports.GeoTIFF = exports.ImageFileDirectory = exports.setLogger = exports.addDecoder = exports.getDecoder = exports.BaseDecoder = exports.rgb = exports.registerTag = exports.globals = void 0;
+exports.fromUrl = fromUrl;
+exports.fromCustomClient = fromCustomClient;
+exports.fromArrayBuffer = fromArrayBuffer;
+exports.fromFile = fromFile;
+exports.fromBlob = fromBlob;
+exports.fromUrls = fromUrls;
+exports.writeArrayBuffer = writeArrayBuffer;
 /** @module geotiff */
-import GeoTIFFImage from './geotiffimage.js';
-import DataView64 from './dataview64.js';
-import DataSlice from './dataslice.js';
-import Pool from './pool.js';
-import { makeRemoteSource, makeCustomSource } from './source/remote.js';
-import { makeBufferSource } from './source/arraybuffer.js';
-import { makeFileReaderSource } from './source/filereader.js';
-import { makeFileSource } from './source/file.js';
-import { BaseClient, BaseResponse } from './source/client/base.js';
-import { ImageFileDirectoryParser } from './imagefiledirectory.js';
-import { fieldTypes, getFieldTypeSize, registerTag } from './globals.js';
-import { writeGeotiff } from './geotiffwriter.js';
-import * as globals from './globals.js';
-import * as rgb from './rgb.js';
-import { getDecoder, addDecoder } from './compression/index.js';
-import { setLogger } from './logging.js';
-/** @import { BaseSource } from './source/basesource.js' */
-export { globals };
-export { registerTag };
-export { rgb };
-export { default as BaseDecoder } from './compression/basedecoder.js';
-export { getDecoder, addDecoder };
-export { setLogger };
-export { ImageFileDirectory } from './imagefiledirectory.js';
+const geotiffimage_js_1 = __importDefault(require("./geotiffimage.js"));
+exports.GeoTIFFImage = geotiffimage_js_1.default;
+const dataview64_js_1 = __importDefault(require("./dataview64.js"));
+const dataslice_js_1 = __importDefault(require("./dataslice.js"));
+const pool_js_1 = __importDefault(require("./pool.js"));
+exports.Pool = pool_js_1.default;
+const remote_js_1 = require("./source/remote.js");
+const arraybuffer_js_1 = require("./source/arraybuffer.js");
+const filereader_js_1 = require("./source/filereader.js");
+const file_js_1 = require("./source/file.js");
+const base_js_1 = require("./source/client/base.js");
+Object.defineProperty(exports, "BaseClient", { enumerable: true, get: function () { return base_js_1.BaseClient; } });
+Object.defineProperty(exports, "BaseResponse", { enumerable: true, get: function () { return base_js_1.BaseResponse; } });
+const imagefiledirectory_js_1 = require("./imagefiledirectory.js");
+const globals_js_1 = require("./globals.js");
+Object.defineProperty(exports, "registerTag", { enumerable: true, get: function () { return globals_js_1.registerTag; } });
+const geotiffwriter_js_1 = require("./geotiffwriter.js");
+const globals = __importStar(require("./globals.js"));
+exports.globals = globals;
+const rgb = __importStar(require("./rgb.js"));
+exports.rgb = rgb;
+const index_js_1 = require("./compression/index.js");
+Object.defineProperty(exports, "getDecoder", { enumerable: true, get: function () { return index_js_1.getDecoder; } });
+Object.defineProperty(exports, "addDecoder", { enumerable: true, get: function () { return index_js_1.addDecoder; } });
+const logging_js_1 = require("./logging.js");
+Object.defineProperty(exports, "setLogger", { enumerable: true, get: function () { return logging_js_1.setLogger; } });
+var basedecoder_js_1 = require("./compression/basedecoder.js");
+Object.defineProperty(exports, "BaseDecoder", { enumerable: true, get: function () { return __importDefault(basedecoder_js_1).default; } });
+var imagefiledirectory_js_2 = require("./imagefiledirectory.js");
+Object.defineProperty(exports, "ImageFileDirectory", { enumerable: true, get: function () { return imagefiledirectory_js_2.ImageFileDirectory; } });
 /**
  * @typedef {Uint8Array | Int8Array | Uint16Array | Int16Array | Uint32Array | Int32Array | Float32Array | Float64Array}
  * TypedArray
@@ -155,57 +207,57 @@ function getValues(dataSlice, fieldType, count, offset) {
     /** @type {TypedArray|Array<number>|null} */
     let values = null;
     let readMethod = null;
-    const fieldTypeLength = getFieldTypeSize(fieldType);
+    const fieldTypeLength = (0, globals_js_1.getFieldTypeSize)(fieldType);
     switch (fieldType) {
-        case fieldTypes.BYTE:
-        case fieldTypes.ASCII:
-        case fieldTypes.UNDEFINED:
+        case globals_js_1.fieldTypes.BYTE:
+        case globals_js_1.fieldTypes.ASCII:
+        case globals_js_1.fieldTypes.UNDEFINED:
             values = new Uint8Array(count);
             readMethod = dataSlice.readUint8;
             break;
-        case fieldTypes.SBYTE:
+        case globals_js_1.fieldTypes.SBYTE:
             values = new Int8Array(count);
             readMethod = dataSlice.readInt8;
             break;
-        case fieldTypes.SHORT:
+        case globals_js_1.fieldTypes.SHORT:
             values = new Uint16Array(count);
             readMethod = dataSlice.readUint16;
             break;
-        case fieldTypes.SSHORT:
+        case globals_js_1.fieldTypes.SSHORT:
             values = new Int16Array(count);
             readMethod = dataSlice.readInt16;
             break;
-        case fieldTypes.LONG:
-        case fieldTypes.IFD:
+        case globals_js_1.fieldTypes.LONG:
+        case globals_js_1.fieldTypes.IFD:
             values = new Uint32Array(count);
             readMethod = dataSlice.readUint32;
             break;
-        case fieldTypes.SLONG:
+        case globals_js_1.fieldTypes.SLONG:
             values = new Int32Array(count);
             readMethod = dataSlice.readInt32;
             break;
-        case fieldTypes.LONG8:
-        case fieldTypes.IFD8:
+        case globals_js_1.fieldTypes.LONG8:
+        case globals_js_1.fieldTypes.IFD8:
             values = new Array(count);
             readMethod = dataSlice.readUint64;
             break;
-        case fieldTypes.SLONG8:
+        case globals_js_1.fieldTypes.SLONG8:
             values = new Array(count);
             readMethod = dataSlice.readInt64;
             break;
-        case fieldTypes.RATIONAL:
+        case globals_js_1.fieldTypes.RATIONAL:
             values = new Uint32Array(count * 2);
             readMethod = dataSlice.readUint32;
             break;
-        case fieldTypes.SRATIONAL:
+        case globals_js_1.fieldTypes.SRATIONAL:
             values = new Int32Array(count * 2);
             readMethod = dataSlice.readInt32;
             break;
-        case fieldTypes.FLOAT:
+        case globals_js_1.fieldTypes.FLOAT:
             values = new Float32Array(count);
             readMethod = dataSlice.readFloat32;
             break;
-        case fieldTypes.DOUBLE:
+        case globals_js_1.fieldTypes.DOUBLE:
             values = new Float64Array(count);
             readMethod = dataSlice.readFloat64;
             break;
@@ -216,7 +268,7 @@ function getValues(dataSlice, fieldType, count, offset) {
         throw new RangeError(`Invalid field type: ${fieldType}`);
     }
     // normal fields
-    if (!(fieldType === fieldTypes.RATIONAL || fieldType === fieldTypes.SRATIONAL)) {
+    if (!(fieldType === globals_js_1.fieldTypes.RATIONAL || fieldType === globals_js_1.fieldTypes.SRATIONAL)) {
         for (let i = 0; i < count; ++i) {
             values[i] = readMethod.call(dataSlice, offset + (i * fieldTypeLength));
         }
@@ -227,7 +279,7 @@ function getValues(dataSlice, fieldType, count, offset) {
             values[i + 1] = readMethod.call(dataSlice, offset + ((i * fieldTypeLength) + 4));
         }
     }
-    if (fieldType === fieldTypes.ASCII) {
+    if (fieldType === globals_js_1.fieldTypes.ASCII) {
         return new TextDecoder('utf-8').decode(/** @type {Uint8Array} */ (values));
     }
     return values;
@@ -379,7 +431,7 @@ class GeoTIFF extends GeoTIFFBase {
     constructor(source, littleEndian, bigTiff, firstIFDOffset, options = {}) {
         super();
         this.source = source;
-        this.parser = new ImageFileDirectoryParser(source, littleEndian, bigTiff, false);
+        this.parser = new imagefiledirectory_js_1.ImageFileDirectoryParser(source, littleEndian, bigTiff, false);
         this.littleEndian = littleEndian;
         this.bigTiff = bigTiff;
         this.firstIFDOffset = firstIFDOffset;
@@ -396,7 +448,7 @@ class GeoTIFF extends GeoTIFFBase {
      */
     async getSlice(offset, size) {
         const fallbackSize = this.bigTiff ? 4048 : 1024;
-        return new DataSlice((await this.source.fetch([{
+        return new dataslice_js_1.default((await this.source.fetch([{
                 offset,
                 length: typeof size !== 'undefined' ? size : fallbackSize,
             }]))[0], offset, this.littleEndian, this.bigTiff);
@@ -454,7 +506,7 @@ class GeoTIFF extends GeoTIFFBase {
      * @returns {Promise<GeoTIFFImage>} the image at the given index
      */
     async getImage(index = 0) {
-        return new GeoTIFFImage(await this.requestIFD(index), this.littleEndian, this.cache, this.source);
+        return new geotiffimage_js_1.default(await this.requestIFD(index), this.littleEndian, this.cache, this.source);
     }
     /**
      * Returns the count of the internal subfiles.
@@ -494,14 +546,14 @@ class GeoTIFF extends GeoTIFFBase {
         const detectionString = 'GDAL_STRUCTURAL_METADATA_SIZE=';
         const heuristicAreaSize = detectionString.length + 100;
         let slice = await this.getSlice(offset, heuristicAreaSize);
-        if (detectionString === getValues(slice, fieldTypes.ASCII, detectionString.length, offset)) {
-            const valuesString = getValues(slice, fieldTypes.ASCII, heuristicAreaSize, offset);
+        if (detectionString === getValues(slice, globals_js_1.fieldTypes.ASCII, detectionString.length, offset)) {
+            const valuesString = getValues(slice, globals_js_1.fieldTypes.ASCII, heuristicAreaSize, offset);
             const firstLine = valuesString.split('\n')[0];
             const metadataSize = Number(firstLine.split('=')[1].split(' ')[0]) + firstLine.length;
             if (metadataSize > heuristicAreaSize) {
                 slice = await this.getSlice(offset, metadataSize);
             }
-            const fullString = getValues(slice, fieldTypes.ASCII, metadataSize, offset);
+            const fullString = getValues(slice, globals_js_1.fieldTypes.ASCII, metadataSize, offset);
             /** @type {Record<string, unknown>} */
             const ghostValues = {};
             fullString
@@ -525,7 +577,7 @@ class GeoTIFF extends GeoTIFFBase {
      */
     static async fromSource(source, options, signal) {
         const headerData = (await source.fetch([{ offset: 0, length: 1024 }], signal))[0];
-        const dataView = new DataView64(headerData);
+        const dataView = new dataview64_js_1.default(headerData);
         const BOM = dataView.getUint16(0, false);
         let littleEndian;
         if (BOM === 0x4949) {
@@ -569,8 +621,8 @@ class GeoTIFF extends GeoTIFFBase {
         return false;
     }
 }
-export { GeoTIFF };
-export default GeoTIFF;
+exports.GeoTIFF = GeoTIFF;
+exports.default = GeoTIFF;
 /**
  * Wrapper for GeoTIFF files that have external overviews.
  * @augments GeoTIFFBase
@@ -615,7 +667,7 @@ class MultiGeoTIFF extends GeoTIFFBase {
             const imageFile = this.imageFiles[i];
             for (let ii = 0; ii < this.imageCounts[i]; ii++) {
                 if (index === visited) {
-                    return new GeoTIFFImage(await imageFile.requestIFD(relativeIndex), imageFile.littleEndian, imageFile.cache, imageFile.source);
+                    return new geotiffimage_js_1.default(await imageFile.requestIFD(relativeIndex), imageFile.littleEndian, imageFile.cache, imageFile.source);
                 }
                 visited++;
                 relativeIndex++;
@@ -640,7 +692,7 @@ class MultiGeoTIFF extends GeoTIFFBase {
         return this.imageCount;
     }
 }
-export { MultiGeoTIFF };
+exports.MultiGeoTIFF = MultiGeoTIFF;
 /**
  * Creates a new GeoTIFF from a remote URL.
  * @param {string} url The URL to access the image from
@@ -650,9 +702,9 @@ export { MultiGeoTIFF };
  *                               to be aborted
  * @returns {Promise<GeoTIFF>} The resulting GeoTIFF file.
  */
-export async function fromUrl(url, options = {}, signal) {
+async function fromUrl(url, options = {}, signal) {
     const remoteOptions = { blockSize: 65536, ...options };
-    return GeoTIFF.fromSource(makeRemoteSource(url, remoteOptions), undefined, signal);
+    return GeoTIFF.fromSource((0, remote_js_1.makeRemoteSource)(url, remoteOptions), undefined, signal);
 }
 /**
  * Creates a new GeoTIFF from a custom {@link BaseClient}.
@@ -663,9 +715,9 @@ export async function fromUrl(url, options = {}, signal) {
  *                               to be aborted
  * @returns {Promise<GeoTIFF>} The resulting GeoTIFF file.
  */
-export async function fromCustomClient(client, options = {}, signal) {
+async function fromCustomClient(client, options = {}, signal) {
     const customOptions = { blockSize: 65536, ...options };
-    return GeoTIFF.fromSource(makeCustomSource(client, customOptions), undefined, signal);
+    return GeoTIFF.fromSource((0, remote_js_1.makeCustomSource)(client, customOptions), undefined, signal);
 }
 /**
  * Construct a new GeoTIFF from an
@@ -675,8 +727,8 @@ export async function fromCustomClient(client, options = {}, signal) {
  *                               to be aborted
  * @returns {Promise<GeoTIFF>} The resulting GeoTIFF file.
  */
-export async function fromArrayBuffer(arrayBuffer, signal) {
-    return GeoTIFF.fromSource(makeBufferSource(arrayBuffer), undefined, signal);
+async function fromArrayBuffer(arrayBuffer, signal) {
+    return GeoTIFF.fromSource((0, arraybuffer_js_1.makeBufferSource)(arrayBuffer), undefined, signal);
 }
 /**
  * Construct a GeoTIFF from a local file path. This uses the node
@@ -690,8 +742,8 @@ export async function fromArrayBuffer(arrayBuffer, signal) {
  *                               to be aborted
  * @returns {Promise<GeoTIFF>} The resulting GeoTIFF file.
  */
-export async function fromFile(path, signal) {
-    return GeoTIFF.fromSource(makeFileSource(path), undefined, signal);
+async function fromFile(path, signal) {
+    return GeoTIFF.fromSource((0, file_js_1.makeFileSource)(path), undefined, signal);
 }
 /**
  * Construct a GeoTIFF from an HTML
@@ -703,8 +755,8 @@ export async function fromFile(path, signal) {
  *                               to be aborted
  * @returns {Promise<GeoTIFF>} The resulting GeoTIFF file.
  */
-export async function fromBlob(blob, signal) {
-    return GeoTIFF.fromSource(makeFileReaderSource(blob), undefined, signal);
+async function fromBlob(blob, signal) {
+    return GeoTIFF.fromSource((0, filereader_js_1.makeFileReaderSource)(blob), undefined, signal);
 }
 /**
  * Construct a MultiGeoTIFF from the given URLs.
@@ -717,10 +769,10 @@ export async function fromBlob(blob, signal) {
  *                               to be aborted
  * @returns {Promise<MultiGeoTIFF>} The resulting MultiGeoTIFF file.
  */
-export async function fromUrls(mainUrl, overviewUrls = [], options = {}, signal) {
+async function fromUrls(mainUrl, overviewUrls = [], options = {}, signal) {
     const remoteOptions = { blockSize: 65536, ...options };
-    const mainFile = await GeoTIFF.fromSource(makeRemoteSource(mainUrl, remoteOptions), undefined, signal);
-    const overviewFiles = await Promise.all(overviewUrls.map((url) => GeoTIFF.fromSource(makeRemoteSource(url, remoteOptions), undefined, signal)));
+    const mainFile = await GeoTIFF.fromSource((0, remote_js_1.makeRemoteSource)(mainUrl, remoteOptions), undefined, signal);
+    const overviewFiles = await Promise.all(overviewUrls.map((url) => GeoTIFF.fromSource((0, remote_js_1.makeRemoteSource)(url, remoteOptions), undefined, signal)));
     return new MultiGeoTIFF(mainFile, overviewFiles);
 }
 /**
@@ -730,10 +782,8 @@ export async function fromUrls(mainUrl, overviewUrls = [], options = {}, signal)
  * @param {GeotiffWriterMetadata} metadata
  * @returns {ArrayBuffer}
  */
-export function writeArrayBuffer(values, metadata) {
-    return writeGeotiff(values, metadata);
+function writeArrayBuffer(values, metadata) {
+    return (0, geotiffwriter_js_1.writeGeotiff)(values, metadata);
 }
-export { Pool };
-export { GeoTIFFImage };
-export { BaseClient, BaseResponse };
+//# sourceMappingURL=geotiff.js.map
 //# sourceMappingURL=geotiff.js.map

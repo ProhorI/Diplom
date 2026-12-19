@@ -1,11 +1,13 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
 /* global globalThis */
 /* eslint-disable import/no-mutable-exports */
-import { getDecoder } from '../compression/index.js';
+const index_js_1 = require("../compression/index.js");
 const worker = /** @type {Worker} */ ( /** @type {unknown} */(globalThis));
 worker.addEventListener('message', async (e) => {
     const { compression, decoderParameters, buffer, ...extra } = e.data;
     try {
-        const decoder = await getDecoder(compression, decoderParameters);
+        const decoder = await (0, index_js_1.getDecoder)(compression, decoderParameters);
         const decoded = await decoder.decode(buffer);
         worker.postMessage({ decoded, ...extra }, [decoded]);
     }
@@ -18,4 +20,5 @@ worker.addEventListener('message', async (e) => {
         }
     }
 });
+//# sourceMappingURL=decoder.js.map
 //# sourceMappingURL=decoder.js.map

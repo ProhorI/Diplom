@@ -1,4 +1,12 @@
-export function fromWhiteIsZero(raster, max) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.fromWhiteIsZero = fromWhiteIsZero;
+exports.fromBlackIsZero = fromBlackIsZero;
+exports.fromPalette = fromPalette;
+exports.fromCMYK = fromCMYK;
+exports.fromYCbCr = fromYCbCr;
+exports.fromCIELab = fromCIELab;
+function fromWhiteIsZero(raster, max) {
     const { width, height } = raster;
     const rgbRaster = new Uint8Array(width * height * 3);
     let value;
@@ -10,7 +18,7 @@ export function fromWhiteIsZero(raster, max) {
     }
     return rgbRaster;
 }
-export function fromBlackIsZero(raster, max) {
+function fromBlackIsZero(raster, max) {
     const { width, height } = raster;
     const rgbRaster = new Uint8Array(width * height * 3);
     let value;
@@ -22,7 +30,7 @@ export function fromBlackIsZero(raster, max) {
     }
     return rgbRaster;
 }
-export function fromPalette(raster, colorMap) {
+function fromPalette(raster, colorMap) {
     const { width, height } = raster;
     const rgbRaster = new Uint8Array(width * height * 3);
     const greenOffset = colorMap.length / 3;
@@ -35,7 +43,7 @@ export function fromPalette(raster, colorMap) {
     }
     return rgbRaster;
 }
-export function fromCMYK(cmykRaster) {
+function fromCMYK(cmykRaster) {
     const { width, height } = cmykRaster;
     const rgbRaster = new Uint8Array(width * height * 3);
     for (let i = 0, j = 0; i < cmykRaster.length; i += 4, j += 3) {
@@ -49,7 +57,7 @@ export function fromCMYK(cmykRaster) {
     }
     return rgbRaster;
 }
-export function fromYCbCr(yCbCrRaster) {
+function fromYCbCr(yCbCrRaster) {
     const { width, height } = yCbCrRaster;
     const rgbRaster = new Uint8ClampedArray(width * height * 3);
     for (let i = 0, j = 0; i < yCbCrRaster.length; i += 3, j += 3) {
@@ -66,7 +74,7 @@ const Xn = 0.95047;
 const Yn = 1.0;
 const Zn = 1.08883;
 // from https://github.com/antimatter15/rgb-lab/blob/master/color.js
-export function fromCIELab(cieLabRaster) {
+function fromCIELab(cieLabRaster) {
     const { width, height } = cieLabRaster;
     const rgbRaster = new Uint8Array(width * height * 3);
     for (let i = 0, j = 0; i < cieLabRaster.length; i += 3, j += 3) {
@@ -94,4 +102,5 @@ export function fromCIELab(cieLabRaster) {
     }
     return rgbRaster;
 }
+//# sourceMappingURL=rgb.js.map
 //# sourceMappingURL=rgb.js.map

@@ -1,20 +1,23 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.writeGeotiff = writeGeotiff;
 /*
   Some parts of this file are based on UTIF.js,
   which was released under the MIT License.
   You can view that here:
   https://github.com/photopea/UTIF.js/blob/master/LICENSE
 */
-import { tags, fieldTagTypes, fieldTypes, geoKeyNames } from './globals.js';
-import { assign, endsWith, forEach, invert, times, typeMap, isTypedUintArray, isTypedIntArray, isTypedFloatArray } from './utils.js';
+const globals_js_1 = require("./globals.js");
+const utils_js_1 = require("./utils.js");
 /** @import {GeotiffWriterMetadata} from './geotiff.js' */
 /** @typedef {(buff: Uint8Array, p: number) => number} Read */
-const tagName2Code = tags;
-const geoKeyName2Code = invert(geoKeyNames);
+const tagName2Code = globals_js_1.tags;
+const geoKeyName2Code = (0, utils_js_1.invert)(globals_js_1.geoKeyNames);
 /** @type {Record<number|string, keyof fieldTagTypes>} */
 const name2code = {};
-assign(name2code, tagName2Code);
-assign(name2code, geoKeyName2Code);
-const typeName2byte = fieldTypes;
+(0, utils_js_1.assign)(name2code, tagName2Code);
+(0, utils_js_1.assign)(name2code, geoKeyName2Code);
+const typeName2byte = globals_js_1.fieldTypes;
 // config variables
 const numBytesInIfd = 1000;
 /**
@@ -90,7 +93,7 @@ const _binBE = {
     /** @type {Read} */
     readFloat: (buff, p) => {
         const a = _binBE.ui8;
-        times(4, (i) => {
+        (0, utils_js_1.times)(4, (i) => {
             a[i] = buff[p + 3 - i];
         });
         return _binBE.fl32[0];
@@ -98,7 +101,7 @@ const _binBE = {
     /** @type {Read} */
     readDouble: (buff, p) => {
         const a = _binBE.ui8;
-        times(8, (i) => {
+        (0, utils_js_1.times)(8, (i) => {
             a[i] = buff[p + 7 - i];
         });
         return _binBE.fl64[0];
@@ -129,7 +132,7 @@ const _binBE = {
      * @param {string} s
      */
     writeASCII: (buff, p, s) => {
-        times(s.length, (i) => {
+        (0, utils_js_1.times)(s.length, (i) => {
             buff[p + i] = s.charCodeAt(i);
         });
     },
@@ -146,7 +149,7 @@ const _binBE = {
       */
     writeDouble: (buff, p, n) => {
         _binBE.fl64[0] = n;
-        times(8, (i) => {
+        (0, utils_js_1.times)(8, (i) => {
             buff[p + i] = _binBE.ui8[7 - i];
         });
     },
@@ -167,7 +170,7 @@ const _writeIFD = (bin, data, _offset, ifd) => {
     offset += 2;
     let eoff = offset + (12 * keys.length) + 4;
     for (const key of keys) {
-        const typeName = /** @type {keyof typeName2byte} */ (fieldTagTypes[key]);
+        const typeName = /** @type {keyof typeName2byte} */ (globals_js_1.fieldTagTypes[key]);
         const typeNum = typeName2byte[typeName];
         if (typeName == null || typeName === undefined || typeof typeName === 'undefined') {
             throw new Error(`unknown type of tag: ${key}`);
@@ -179,7 +182,7 @@ const _writeIFD = (bin, data, _offset, ifd) => {
         // ASCIIZ format with trailing 0 character
         // http://www.fileformat.info/format/tiff/corion.htm
         // https://stackoverflow.com/questions/7783044/whats-the-difference-between-asciiz-vs-ascii
-        if (typeName === 'ASCII' && typeof val === 'string' && endsWith(val, '\u0000') === false) {
+        if (typeName === 'ASCII' && typeof val === 'string' && (0, utils_js_1.endsWith)(val, '\u0000') === false) {
             val += '\u0000';
         }
         const num = val.length;
@@ -199,23 +202,23 @@ const _writeIFD = (bin, data, _offset, ifd) => {
             bin.writeASCII(data, toff, val);
         }
         else if (typeName === 'SHORT') {
-            times(num, (i) => {
+            (0, utils_js_1.times)(num, (i) => {
                 bin.writeUshort(data, toff + (2 * i), val[i]);
             });
         }
         else if (typeName === 'LONG') {
-            times(num, (i) => {
+            (0, utils_js_1.times)(num, (i) => {
                 bin.writeUint(data, toff + (4 * i), val[i]);
             });
         }
         else if (typeName === 'RATIONAL') {
-            times(num, (i) => {
+            (0, utils_js_1.times)(num, (i) => {
                 bin.writeUint(data, toff + (8 * i), Math.round(val[i] * 10000));
                 bin.writeUint(data, toff + (8 * i) + 4, 10000);
             });
         }
         else if (typeName === 'DOUBLE') {
-            times(num, (i) => {
+            (0, utils_js_1.times)(num, (i) => {
                 bin.writeDouble(data, toff + (8 * i), val[i]);
             });
         }
@@ -315,17 +318,17 @@ const encodeImage = (values, width, height, metadata) => {
     }
     const prfx = new Uint8Array(encodeIfds([ifd]));
     const dataType = /** @type {keyof typeMap} */ (values.constructor.name);
-    const TypedArray = typeMap[dataType];
+    const TypedArray = utils_js_1.typeMap[dataType];
     // default for Float64
     let elementSize = 8;
     if (TypedArray) {
         elementSize = TypedArray.BYTES_PER_ELEMENT;
     }
     const data = new Uint8Array(numBytesInIfd + (values.length * elementSize));
-    times(prfx.length, (i) => {
+    (0, utils_js_1.times)(prfx.length, (i) => {
         data[i] = prfx[i];
     });
-    forEach(values, (value, i) => {
+    (0, utils_js_1.forEach)(values, (value, i) => {
         if (!TypedArray) {
             data[numBytesInIfd + i] = value;
             return;
@@ -395,7 +398,7 @@ const metadataDefaults = {
  * @param {GeotiffWriterMetadata} metadata
  * @returns {ArrayBuffer}
  */
-export function writeGeotiff(data, metadata) {
+function writeGeotiff(data, metadata) {
     const isFlattened = typeof data[0] === 'number';
     const isTiled = metadata.TileByteCounts !== undefined;
     /** @type {number} */
@@ -427,9 +430,9 @@ export function writeGeotiff(data, metadata) {
         height = array3d[0].length;
         width = array3d[0][0].length;
         flattenedValues = [];
-        times(height, (rowIndex) => {
-            times(width, (columnIndex) => {
-                times(numBands, (bandIndex) => {
+        (0, utils_js_1.times)(height, (rowIndex) => {
+            (0, utils_js_1.times)(width, (columnIndex) => {
+                (0, utils_js_1.times)(numBands, (bandIndex) => {
                     flattenedValues.push(array3d[bandIndex][rowIndex][columnIndex]);
                 });
             });
@@ -453,7 +456,7 @@ export function writeGeotiff(data, metadata) {
         if (ArrayBuffer.isView(flattenedValues)) {
             bitsPerSample = 8 * Object.getPrototypeOf(flattenedValues).BYTES_PER_ELEMENT;
         }
-        metadata.BitsPerSample = times(numBands, () => bitsPerSample);
+        metadata.BitsPerSample = (0, utils_js_1.times)(numBands, () => bitsPerSample);
     }
     const finalMetadata = metadata;
     if (!('Compression' in finalMetadata)) {
@@ -492,16 +495,16 @@ export function writeGeotiff(data, metadata) {
     }
     if (!finalMetadata.SampleFormat) {
         let sampleFormat = 1;
-        if (isTypedFloatArray(flattenedValues)) {
+        if ((0, utils_js_1.isTypedFloatArray)(flattenedValues)) {
             sampleFormat = 3;
         }
-        if (isTypedIntArray(flattenedValues)) {
+        if ((0, utils_js_1.isTypedIntArray)(flattenedValues)) {
             sampleFormat = 2;
         }
-        if (isTypedUintArray(flattenedValues)) {
+        if ((0, utils_js_1.isTypedUintArray)(flattenedValues)) {
             sampleFormat = 1;
         }
-        finalMetadata.SampleFormat = times(numBands, () => sampleFormat);
+        finalMetadata.SampleFormat = (0, utils_js_1.times)(numBands, () => sampleFormat);
     }
     // if didn't pass in projection information, assume the popular 4326 "geographic projection"
     if (!finalMetadata.hasOwnProperty('GeographicTypeGeoKey') && !finalMetadata.hasOwnProperty('ProjectedCSTypeGeoKey')) {
@@ -513,7 +516,7 @@ export function writeGeotiff(data, metadata) {
         finalMetadata.GTModelTypeGeoKey = 2;
     }
     const geoKeys = Object.keys(finalMetadata)
-        .filter((key) => endsWith(key, 'GeoKey'))
+        .filter((key) => (0, utils_js_1.endsWith)(key, 'GeoKey'))
         .sort((a, b) => name2code[a] - name2code[b]);
     // If not provided, build GeoKeyDirectory as well as GeoAsciiParamsTag and GeoDoubleParamsTag
     // if GeoAsciiParams/GeoDoubleParams were passed in, we assume offsets are already correct
@@ -535,7 +538,7 @@ export function writeGeotiff(data, metadata) {
         let validKeys = 0;
         geoKeys.forEach((geoKey) => {
             const KeyID = name2code[geoKey];
-            const tagType = fieldTagTypes[KeyID];
+            const tagType = globals_js_1.fieldTagTypes[KeyID];
             const val = finalMetadata[ /** @type {keyof import('./geotiff.js').GeotiffWriterMetadata} */(geoKey)];
             if (val === undefined) {
                 return;
@@ -640,4 +643,5 @@ export function writeGeotiff(data, metadata) {
     const outputImage = encodeImage(flattenedValues, width, height, encodedMetadata);
     return outputImage;
 }
+//# sourceMappingURL=geotiffwriter.js.map
 //# sourceMappingURL=geotiffwriter.js.map

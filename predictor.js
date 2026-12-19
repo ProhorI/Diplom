@@ -1,3 +1,6 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.applyPredictor = applyPredictor;
 /**
  * @param {Uint8Array|Uint16Array|Uint32Array} row
  * @param {number} stride
@@ -45,7 +48,7 @@ function decodeRowFloatingPoint(row, stride, bytesPerSample) {
  * @param {number} planarConfiguration
  * @returns
  */
-export function applyPredictor(block, predictor, width, height, bitsPerSample, planarConfiguration) {
+function applyPredictor(block, predictor, width, height, bitsPerSample, planarConfiguration) {
     if (!predictor || predictor === 1) {
         return block;
     }
@@ -88,4 +91,5 @@ export function applyPredictor(block, predictor, width, height, bitsPerSample, p
     }
     return block;
 }
+//# sourceMappingURL=predictor.js.map
 //# sourceMappingURL=predictor.js.map

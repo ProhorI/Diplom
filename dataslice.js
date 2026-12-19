@@ -1,4 +1,6 @@
-export default class DataSlice {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+class DataSlice {
     /**
      * @param {ArrayBufferLike} arrayBuffer
      * @param {number} sliceOffset
@@ -154,4 +156,6 @@ export default class DataSlice {
         return this.readUint32(offset);
     }
 }
+exports.default = DataSlice;
+//# sourceMappingURL=dataslice.js.map
 //# sourceMappingURL=dataslice.js.map

@@ -1,4 +1,22 @@
-export function assign(target, source) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.typeMap = exports.AggregateError = exports.CustomAggregateError = exports.AbortError = void 0;
+exports.assign = assign;
+exports.chunk = chunk;
+exports.endsWith = endsWith;
+exports.forEach = forEach;
+exports.invert = invert;
+exports.range = range;
+exports.times = times;
+exports.toArray = toArray;
+exports.toArrayRecursively = toArrayRecursively;
+exports.parseContentRange = parseContentRange;
+exports.wait = wait;
+exports.zip = zip;
+exports.isTypedFloatArray = isTypedFloatArray;
+exports.isTypedIntArray = isTypedIntArray;
+exports.isTypedUintArray = isTypedUintArray;
+function assign(target, source) {
     for (const key in source) {
         if (source.hasOwnProperty(key)) {
             target[key] = source[key];
@@ -6,7 +24,7 @@ export function assign(target, source) {
     }
     return target;
 }
-export function chunk(iterable, length) {
+function chunk(iterable, length) {
     const results = [];
     const lengthOfIterable = iterable.length;
     for (let i = 0; i < lengthOfIterable; i += length) {
@@ -18,20 +36,20 @@ export function chunk(iterable, length) {
     }
     return results;
 }
-export function endsWith(string, expectedEnding) {
+function endsWith(string, expectedEnding) {
     if (string.length < expectedEnding.length) {
         return false;
     }
     const actualEnding = string.substr(string.length - expectedEnding.length);
     return actualEnding === expectedEnding;
 }
-export function forEach(iterable, func) {
+function forEach(iterable, func) {
     const { length } = iterable;
     for (let i = 0; i < length; i++) {
         func(iterable[i], i);
     }
 }
-export function invert(oldObj) {
+function invert(oldObj) {
     const newObj = {};
     for (const key in oldObj) {
         if (oldObj.hasOwnProperty(key)) {
@@ -41,21 +59,21 @@ export function invert(oldObj) {
     }
     return newObj;
 }
-export function range(n) {
+function range(n) {
     const results = [];
     for (let i = 0; i < n; i++) {
         results.push(i);
     }
     return results;
 }
-export function times(numTimes, func) {
+function times(numTimes, func) {
     const results = [];
     for (let i = 0; i < numTimes; i++) {
         results.push(func(i));
     }
     return results;
 }
-export function toArray(iterable) {
+function toArray(iterable) {
     const results = [];
     const { length } = iterable;
     for (let i = 0; i < length; i++) {
@@ -63,7 +81,7 @@ export function toArray(iterable) {
     }
     return results;
 }
-export function toArrayRecursively(input) {
+function toArrayRecursively(input) {
     if (isArrayLike(input)) {
         return toArray(input).map(toArrayRecursively);
     }
@@ -73,7 +91,7 @@ function isArrayLike(v) {
     return Boolean(typeof v === 'object' && v !== null && 'length' in v);
 }
 /** Copied from https://github.com/academia-de-codigo/parse-content-range-header/blob/master/index.js */
-export function parseContentRange(headerValue) {
+function parseContentRange(headerValue) {
     if (!headerValue) {
         return null;
     }
@@ -111,16 +129,16 @@ export function parseContentRange(headerValue) {
  * @param {number} [milliseconds]
  * @returns {Promise<void>}
  */
-export async function wait(milliseconds) {
+async function wait(milliseconds) {
     return new Promise((resolve) => setTimeout(resolve, milliseconds));
 }
-export function zip(a, b) {
+function zip(a, b) {
     const A = Array.isArray(a) ? a : Array.from(a);
     const B = Array.isArray(b) ? b : Array.from(b);
     return A.map((k, i) => [k, B[i]]);
 }
 // Based on https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error
-export class AbortError extends Error {
+class AbortError extends Error {
     constructor(...args) {
         // Pass remaining arguments (including vendor specific ones) to parent constructor
         super(...args);
@@ -132,7 +150,8 @@ export class AbortError extends Error {
         this.signal = undefined;
     }
 }
-export class CustomAggregateError extends Error {
+exports.AbortError = AbortError;
+class CustomAggregateError extends Error {
     constructor(errors, message) {
         super(message);
         this.errors = errors;
@@ -140,8 +159,9 @@ export class CustomAggregateError extends Error {
         this.name = 'AggregateError';
     }
 }
-export const AggregateError = CustomAggregateError;
-export function isTypedFloatArray(input) {
+exports.CustomAggregateError = CustomAggregateError;
+exports.AggregateError = CustomAggregateError;
+function isTypedFloatArray(input) {
     if (ArrayBuffer.isView(input)) {
         const ctr = input.constructor;
         if (ctr === Float32Array || ctr === Float64Array) {
@@ -150,7 +170,7 @@ export function isTypedFloatArray(input) {
     }
     return false;
 }
-export function isTypedIntArray(input) {
+function isTypedIntArray(input) {
     if (ArrayBuffer.isView(input)) {
         const ctr = input.constructor;
         if (ctr === Int8Array || ctr === Int16Array || ctr === Int32Array) {
@@ -159,7 +179,7 @@ export function isTypedIntArray(input) {
     }
     return false;
 }
-export function isTypedUintArray(input) {
+function isTypedUintArray(input) {
     if (ArrayBuffer.isView(input)) {
         const ctr = input.constructor;
         if (ctr === Uint8Array ||
@@ -171,11 +191,12 @@ export function isTypedUintArray(input) {
     }
     return false;
 }
-export const typeMap = {
+exports.typeMap = {
     Float64Array,
     Float32Array,
     Uint32Array,
     Uint16Array,
     Uint8Array,
 };
+//# sourceMappingURL=utils.js.map
 //# sourceMappingURL=utils.js.map

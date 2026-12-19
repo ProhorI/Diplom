@@ -1,8 +1,7 @@
-import { TypedArrayWithDimensions } from './geotiff.js';
-export declare function fromWhiteIsZero(raster: TypedArrayWithDimensions, max: number): Uint8Array;
-export declare function fromBlackIsZero(raster: TypedArrayWithDimensions, max: number): Uint8Array;
-export declare function fromPalette(raster: TypedArrayWithDimensions, colorMap: Uint16Array): Uint8Array;
-export declare function fromCMYK(cmykRaster: TypedArrayWithDimensions): Uint8Array;
-export declare function fromYCbCr(yCbCrRaster: TypedArrayWithDimensions): Uint8ClampedArray;
-export declare function fromCIELab(cieLabRaster: TypedArrayWithDimensions): Uint8Array;
+export function fromWhiteIsZero(raster: any, max: any): Uint8Array<ArrayBuffer>;
+export function fromBlackIsZero(raster: any, max: any): Uint8Array<ArrayBuffer>;
+export function fromPalette(raster: any, colorMap: any): Uint8Array<ArrayBuffer>;
+export function fromCMYK(cmykRaster: any): Uint8Array<ArrayBuffer>;
+export function fromYCbCr(yCbCrRaster: any): Uint8ClampedArray<ArrayBuffer>;
+export function fromCIELab(cieLabRaster: any): Uint8Array<ArrayBuffer>;
 //# sourceMappingURL=rgb.d.ts.map

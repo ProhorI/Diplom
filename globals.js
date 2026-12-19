@@ -1,5 +1,12 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.geoKeys = exports.geoKeyNames = exports.LercAddCompression = exports.LercParameters = exports.ExtraSamplesValues = exports.photometricInterpretations = exports.fieldTagTypes = exports.tagDefinitions = exports.tags = exports.tagDictionary = exports.fieldTypeSizes = exports.fieldTypes = void 0;
+exports.getFieldTypeSize = getFieldTypeSize;
+exports.registerTag = registerTag;
+exports.resolveTag = resolveTag;
+exports.getTag = getTag;
 /** @import {TypedArray} from './geotiff.js' */
-export const fieldTypes = {
+exports.fieldTypes = {
     BYTE: /** @type {1} */ (0x0001),
     ASCII: /** @type {2} */ (0x0002),
     SHORT: /** @type {3} */ (0x0003),
@@ -22,23 +29,23 @@ export const fieldTypes = {
 /** @typedef {keyof fieldTypes} FieldTypeName */
 /** @typedef {fieldTypes[keyof typeof fieldTypes]} FieldType */
 /** @typedef {Record<FieldTypeName, number>} FieldTypeSizes */
-export const fieldTypeSizes = /** @type {const} */ ({
-    [fieldTypes.BYTE]: 1,
-    [fieldTypes.ASCII]: 1,
-    [fieldTypes.SBYTE]: 1,
-    [fieldTypes.UNDEFINED]: 1,
-    [fieldTypes.SHORT]: 2,
-    [fieldTypes.SSHORT]: 2,
-    [fieldTypes.LONG]: 4,
-    [fieldTypes.SLONG]: 4,
-    [fieldTypes.FLOAT]: 4,
-    [fieldTypes.IFD]: 4,
-    [fieldTypes.RATIONAL]: 8,
-    [fieldTypes.SRATIONAL]: 8,
-    [fieldTypes.DOUBLE]: 8,
-    [fieldTypes.LONG8]: 8,
-    [fieldTypes.SLONG8]: 8,
-    [fieldTypes.IFD8]: 8,
+exports.fieldTypeSizes = ({
+    [exports.fieldTypes.BYTE]: 1,
+    [exports.fieldTypes.ASCII]: 1,
+    [exports.fieldTypes.SBYTE]: 1,
+    [exports.fieldTypes.UNDEFINED]: 1,
+    [exports.fieldTypes.SHORT]: 2,
+    [exports.fieldTypes.SSHORT]: 2,
+    [exports.fieldTypes.LONG]: 4,
+    [exports.fieldTypes.SLONG]: 4,
+    [exports.fieldTypes.FLOAT]: 4,
+    [exports.fieldTypes.IFD]: 4,
+    [exports.fieldTypes.RATIONAL]: 8,
+    [exports.fieldTypes.SRATIONAL]: 8,
+    [exports.fieldTypes.DOUBLE]: 8,
+    [exports.fieldTypes.LONG8]: 8,
+    [exports.fieldTypes.SLONG8]: 8,
+    [exports.fieldTypes.IFD8]: 8,
 });
 /** @typedef {fieldTypeSizes[keyof typeof fieldTypeSizes]} FieldTypeSize */
 /**
@@ -47,8 +54,8 @@ export const fieldTypeSizes = /** @type {const} */ ({
  * @returns {number} The size in bytes
  * @throws {RangeError} If the field type is invalid
  */
-export function getFieldTypeSize(fieldType) {
-    const size = fieldTypeSizes[fieldType];
+function getFieldTypeSize(fieldType) {
+    const size = exports.fieldTypeSizes[fieldType];
     if (size === undefined) {
         throw new RangeError(`Invalid field type: ${fieldType}`);
     }
@@ -62,81 +69,81 @@ export function getFieldTypeSize(fieldType) {
  * @property {boolean} [isArray]
  * @property {boolean} [eager]
  */
-export const tagDictionary = /** @type {const} */ ({
-    NewSubfileType: { tag: 254, type: fieldTypes.LONG, eager: true },
-    SubfileType: { tag: 255, type: fieldTypes.SHORT, eager: true },
-    ImageWidth: { tag: 256, type: fieldTypes.SHORT, eager: true },
-    ImageLength: { tag: 257, type: fieldTypes.SHORT, eager: true },
-    BitsPerSample: { tag: 258, type: fieldTypes.SHORT, isArray: true, eager: true },
-    Compression: { tag: 259, type: fieldTypes.SHORT, eager: true },
-    PhotometricInterpretation: { tag: 262, type: fieldTypes.SHORT, eager: true },
-    Threshholding: { tag: 263, type: fieldTypes.SHORT },
-    CellWidth: { tag: 264, type: fieldTypes.SHORT },
-    CellLength: { tag: 265, type: fieldTypes.SHORT },
-    FillOrder: { tag: 266, type: fieldTypes.SHORT },
-    DocumentName: { tag: 269, type: fieldTypes.ASCII },
-    ImageDescription: { tag: 270, type: fieldTypes.ASCII },
-    Make: { tag: 271, type: fieldTypes.ASCII },
-    Model: { tag: 272, type: fieldTypes.ASCII },
-    StripOffsets: { tag: 273, type: fieldTypes.SHORT, isArray: true },
-    Orientation: { tag: 274, type: fieldTypes.SHORT },
-    SamplesPerPixel: { tag: 277, type: fieldTypes.SHORT, eager: true },
-    RowsPerStrip: { tag: 278, type: fieldTypes.SHORT, eager: true },
-    StripByteCounts: { tag: 279, type: fieldTypes.LONG, isArray: true },
-    MinSampleValue: { tag: 280, type: fieldTypes.SHORT, isArray: true },
-    MaxSampleValue: { tag: 281, type: fieldTypes.SHORT, isArray: true },
-    XResolution: { tag: 282, type: fieldTypes.RATIONAL },
-    YResolution: { tag: 283, type: fieldTypes.RATIONAL },
-    PlanarConfiguration: { tag: 284, type: fieldTypes.SHORT, eager: true },
-    PageName: { tag: 285, type: fieldTypes.ASCII },
-    XPosition: { tag: 286, type: fieldTypes.RATIONAL },
-    YPosition: { tag: 287, type: fieldTypes.RATIONAL },
-    FreeOffsets: { tag: 288, type: fieldTypes.LONG },
-    FreeByteCounts: { tag: 289, type: fieldTypes.LONG },
-    GrayResponseUnit: { tag: 290, type: fieldTypes.SHORT },
-    GrayResponseCurve: { tag: 291, type: fieldTypes.SHORT, isArray: true },
-    T4Options: { tag: 292, type: fieldTypes.LONG },
-    T6Options: { tag: 293, type: fieldTypes.LONG },
-    ResolutionUnit: { tag: 296, type: fieldTypes.SHORT },
-    PageNumber: { tag: 297, type: fieldTypes.SHORT, isArray: true },
-    TransferFunction: { tag: 301, type: fieldTypes.SHORT, isArray: true },
-    Software: { tag: 305, type: fieldTypes.ASCII },
-    DateTime: { tag: 306, type: fieldTypes.ASCII },
-    Artist: { tag: 315, type: fieldTypes.ASCII },
-    HostComputer: { tag: 316, type: fieldTypes.ASCII },
-    Predictor: { tag: 317, type: fieldTypes.SHORT },
-    WhitePoint: { tag: 318, type: fieldTypes.RATIONAL, isArray: true },
-    PrimaryChromaticities: { tag: 319, type: fieldTypes.RATIONAL, isArray: true },
-    ColorMap: { tag: 320, type: fieldTypes.SHORT, isArray: true },
-    HalftoneHints: { tag: 321, type: fieldTypes.SHORT, isArray: true },
-    TileWidth: { tag: 322, type: fieldTypes.SHORT, eager: true },
-    TileLength: { tag: 323, type: fieldTypes.SHORT, eager: true },
-    TileOffsets: { tag: 324, type: fieldTypes.LONG, isArray: true },
-    TileByteCounts: { tag: 325, type: fieldTypes.SHORT, isArray: true },
-    InkSet: { tag: 332, type: fieldTypes.SHORT },
-    InkNames: { tag: 333, type: fieldTypes.ASCII },
-    NumberOfInks: { tag: 334, type: fieldTypes.SHORT },
-    DotRange: { tag: 336, type: fieldTypes.BYTE, isArray: true },
-    TargetPrinter: { tag: 337, type: fieldTypes.ASCII },
-    ExtraSamples: { tag: 338, type: fieldTypes.BYTE, isArray: true, eager: true },
-    SampleFormat: { tag: 339, type: fieldTypes.SHORT, isArray: true, eager: true },
+exports.tagDictionary = ({
+    NewSubfileType: { tag: 254, type: exports.fieldTypes.LONG, eager: true },
+    SubfileType: { tag: 255, type: exports.fieldTypes.SHORT, eager: true },
+    ImageWidth: { tag: 256, type: exports.fieldTypes.SHORT, eager: true },
+    ImageLength: { tag: 257, type: exports.fieldTypes.SHORT, eager: true },
+    BitsPerSample: { tag: 258, type: exports.fieldTypes.SHORT, isArray: true, eager: true },
+    Compression: { tag: 259, type: exports.fieldTypes.SHORT, eager: true },
+    PhotometricInterpretation: { tag: 262, type: exports.fieldTypes.SHORT, eager: true },
+    Threshholding: { tag: 263, type: exports.fieldTypes.SHORT },
+    CellWidth: { tag: 264, type: exports.fieldTypes.SHORT },
+    CellLength: { tag: 265, type: exports.fieldTypes.SHORT },
+    FillOrder: { tag: 266, type: exports.fieldTypes.SHORT },
+    DocumentName: { tag: 269, type: exports.fieldTypes.ASCII },
+    ImageDescription: { tag: 270, type: exports.fieldTypes.ASCII },
+    Make: { tag: 271, type: exports.fieldTypes.ASCII },
+    Model: { tag: 272, type: exports.fieldTypes.ASCII },
+    StripOffsets: { tag: 273, type: exports.fieldTypes.SHORT, isArray: true },
+    Orientation: { tag: 274, type: exports.fieldTypes.SHORT },
+    SamplesPerPixel: { tag: 277, type: exports.fieldTypes.SHORT, eager: true },
+    RowsPerStrip: { tag: 278, type: exports.fieldTypes.SHORT, eager: true },
+    StripByteCounts: { tag: 279, type: exports.fieldTypes.LONG, isArray: true },
+    MinSampleValue: { tag: 280, type: exports.fieldTypes.SHORT, isArray: true },
+    MaxSampleValue: { tag: 281, type: exports.fieldTypes.SHORT, isArray: true },
+    XResolution: { tag: 282, type: exports.fieldTypes.RATIONAL },
+    YResolution: { tag: 283, type: exports.fieldTypes.RATIONAL },
+    PlanarConfiguration: { tag: 284, type: exports.fieldTypes.SHORT, eager: true },
+    PageName: { tag: 285, type: exports.fieldTypes.ASCII },
+    XPosition: { tag: 286, type: exports.fieldTypes.RATIONAL },
+    YPosition: { tag: 287, type: exports.fieldTypes.RATIONAL },
+    FreeOffsets: { tag: 288, type: exports.fieldTypes.LONG },
+    FreeByteCounts: { tag: 289, type: exports.fieldTypes.LONG },
+    GrayResponseUnit: { tag: 290, type: exports.fieldTypes.SHORT },
+    GrayResponseCurve: { tag: 291, type: exports.fieldTypes.SHORT, isArray: true },
+    T4Options: { tag: 292, type: exports.fieldTypes.LONG },
+    T6Options: { tag: 293, type: exports.fieldTypes.LONG },
+    ResolutionUnit: { tag: 296, type: exports.fieldTypes.SHORT },
+    PageNumber: { tag: 297, type: exports.fieldTypes.SHORT, isArray: true },
+    TransferFunction: { tag: 301, type: exports.fieldTypes.SHORT, isArray: true },
+    Software: { tag: 305, type: exports.fieldTypes.ASCII },
+    DateTime: { tag: 306, type: exports.fieldTypes.ASCII },
+    Artist: { tag: 315, type: exports.fieldTypes.ASCII },
+    HostComputer: { tag: 316, type: exports.fieldTypes.ASCII },
+    Predictor: { tag: 317, type: exports.fieldTypes.SHORT },
+    WhitePoint: { tag: 318, type: exports.fieldTypes.RATIONAL, isArray: true },
+    PrimaryChromaticities: { tag: 319, type: exports.fieldTypes.RATIONAL, isArray: true },
+    ColorMap: { tag: 320, type: exports.fieldTypes.SHORT, isArray: true },
+    HalftoneHints: { tag: 321, type: exports.fieldTypes.SHORT, isArray: true },
+    TileWidth: { tag: 322, type: exports.fieldTypes.SHORT, eager: true },
+    TileLength: { tag: 323, type: exports.fieldTypes.SHORT, eager: true },
+    TileOffsets: { tag: 324, type: exports.fieldTypes.LONG, isArray: true },
+    TileByteCounts: { tag: 325, type: exports.fieldTypes.SHORT, isArray: true },
+    InkSet: { tag: 332, type: exports.fieldTypes.SHORT },
+    InkNames: { tag: 333, type: exports.fieldTypes.ASCII },
+    NumberOfInks: { tag: 334, type: exports.fieldTypes.SHORT },
+    DotRange: { tag: 336, type: exports.fieldTypes.BYTE, isArray: true },
+    TargetPrinter: { tag: 337, type: exports.fieldTypes.ASCII },
+    ExtraSamples: { tag: 338, type: exports.fieldTypes.BYTE, isArray: true, eager: true },
+    SampleFormat: { tag: 339, type: exports.fieldTypes.SHORT, isArray: true, eager: true },
     SMinSampleValue: { tag: 340, isArray: true },
     SMaxSampleValue: { tag: 341, isArray: true },
-    TransferRange: { tag: 342, type: fieldTypes.SHORT, isArray: true },
-    JPEGProc: { tag: 512, type: fieldTypes.SHORT },
-    JPEGInterchangeFormat: { tag: 513, type: fieldTypes.LONG },
-    JPEGInterchangeFormatLngth: { tag: 514, type: fieldTypes.LONG },
-    JPEGRestartInterval: { tag: 515, type: fieldTypes.SHORT },
-    JPEGLosslessPredictors: { tag: 517, type: fieldTypes.SHORT, isArray: true },
-    JPEGPointTransforms: { tag: 518, type: fieldTypes.SHORT, isArray: true },
-    JPEGQTables: { tag: 519, type: fieldTypes.LONG, isArray: true },
-    JPEGDCTables: { tag: 520, type: fieldTypes.LONG, isArray: true },
-    JPEGACTables: { tag: 521, type: fieldTypes.LONG, isArray: true },
-    YCbCrCoefficients: { tag: 529, type: fieldTypes.RATIONAL, isArray: true },
-    YCbCrSubSampling: { tag: 530, type: fieldTypes.SHORT, isArray: true },
-    YCbCrPositioning: { tag: 531, type: fieldTypes.SHORT },
-    ReferenceBlackWhite: { tag: 532, type: fieldTypes.LONG, isArray: true },
-    Copyright: { tag: 33432, type: fieldTypes.ASCII },
+    TransferRange: { tag: 342, type: exports.fieldTypes.SHORT, isArray: true },
+    JPEGProc: { tag: 512, type: exports.fieldTypes.SHORT },
+    JPEGInterchangeFormat: { tag: 513, type: exports.fieldTypes.LONG },
+    JPEGInterchangeFormatLngth: { tag: 514, type: exports.fieldTypes.LONG },
+    JPEGRestartInterval: { tag: 515, type: exports.fieldTypes.SHORT },
+    JPEGLosslessPredictors: { tag: 517, type: exports.fieldTypes.SHORT, isArray: true },
+    JPEGPointTransforms: { tag: 518, type: exports.fieldTypes.SHORT, isArray: true },
+    JPEGQTables: { tag: 519, type: exports.fieldTypes.LONG, isArray: true },
+    JPEGDCTables: { tag: 520, type: exports.fieldTypes.LONG, isArray: true },
+    JPEGACTables: { tag: 521, type: exports.fieldTypes.LONG, isArray: true },
+    YCbCrCoefficients: { tag: 529, type: exports.fieldTypes.RATIONAL, isArray: true },
+    YCbCrSubSampling: { tag: 530, type: exports.fieldTypes.SHORT, isArray: true },
+    YCbCrPositioning: { tag: 531, type: exports.fieldTypes.SHORT },
+    ReferenceBlackWhite: { tag: 532, type: exports.fieldTypes.LONG, isArray: true },
+    Copyright: { tag: 33432, type: exports.fieldTypes.ASCII },
     BadFaxLines: { tag: 326 },
     CleanFaxData: { tag: 327 },
     ClipPath: { tag: 343 },
@@ -153,7 +160,7 @@ export const tagDictionary = /** @type {const} */ ({
     ColorSpace: { tag: 40961 },
     DateTimeDigitized: { tag: 36868 },
     DateTimeOriginal: { tag: 36867 },
-    ExifIFD: { tag: 34665, name: 'Exif IFD', type: fieldTypes.LONG },
+    ExifIFD: { tag: 34665, name: 'Exif IFD', type: exports.fieldTypes.LONG },
     ExifVersion: { tag: 36864 },
     ExposureTime: { tag: 33434 },
     FileSource: { tag: 41728 },
@@ -170,14 +177,14 @@ export const tagDictionary = /** @type {const} */ ({
     ICCProfile: { tag: 34675, name: 'ICC Profile' },
     XMP: { tag: 700 },
     GDAL_METADATA: { tag: 42112 },
-    GDAL_NODATA: { tag: 42113, type: fieldTypes.ASCII, eager: true },
+    GDAL_NODATA: { tag: 42113, type: exports.fieldTypes.ASCII, eager: true },
     Photoshop: { tag: 34377 },
-    ModelPixelScale: { tag: 33550, type: fieldTypes.DOUBLE, isArray: true, eager: true },
-    ModelTiepoint: { tag: 33922, type: fieldTypes.DOUBLE, isArray: true, eager: true },
-    ModelTransformation: { tag: 34264, type: fieldTypes.DOUBLE, isArray: true, eager: true },
-    GeoKeyDirectory: { tag: 34735, type: fieldTypes.SHORT, isArray: true, eager: true },
-    GeoDoubleParams: { tag: 34736, type: fieldTypes.DOUBLE, isArray: true, eager: true },
-    GeoAsciiParams: { tag: 34737, type: fieldTypes.ASCII, eager: true },
+    ModelPixelScale: { tag: 33550, type: exports.fieldTypes.DOUBLE, isArray: true, eager: true },
+    ModelTiepoint: { tag: 33922, type: exports.fieldTypes.DOUBLE, isArray: true, eager: true },
+    ModelTransformation: { tag: 34264, type: exports.fieldTypes.DOUBLE, isArray: true, eager: true },
+    GeoKeyDirectory: { tag: 34735, type: exports.fieldTypes.SHORT, isArray: true, eager: true },
+    GeoDoubleParams: { tag: 34736, type: exports.fieldTypes.DOUBLE, isArray: true, eager: true },
+    GeoAsciiParams: { tag: 34737, type: exports.fieldTypes.ASCII, eager: true },
     LercParameters: { tag: 50674, eager: true },
 });
 /** @typedef {keyof typeof tagDictionary} TagName */
@@ -233,12 +240,12 @@ export const tagDictionary = /** @type {const} */ ({
  * Maps tag names to their numeric values
  * @type {Record<string, number>}
  */
-export const tags = {};
+exports.tags = {};
 /**
  * Maps tag numbers to their definitions
  * @type {Record<number, { tag: number, name: string, type: string|number|undefined, isArray: boolean, eager: boolean }>}
  */
-export const tagDefinitions = {};
+exports.tagDefinitions = {};
 /**
  * Registers a new field tag
  * @param {number} tag the numeric tiff tag
@@ -249,11 +256,11 @@ export const tagDefinitions = {};
  *                                 When false (default), tags are loaded lazily on-demand.
  *                                 When true, all tags are loaded immediately during parsing.
  */
-export function registerTag(tag, name, type, isArray = false, eager = false) {
-    tags[name] = tag;
-    tagDefinitions[tag] = { tag, name, type: typeof type === 'string' ? fieldTypes[type] : type, isArray, eager };
+function registerTag(tag, name, type, isArray = false, eager = false) {
+    exports.tags[name] = tag;
+    exports.tagDefinitions[tag] = { tag, name, type: typeof type === 'string' ? exports.fieldTypes[type] : type, isArray, eager };
 }
-for (const [key, value] of Object.entries(tagDictionary)) {
+for (const [key, value] of Object.entries(exports.tagDictionary)) {
     const entry = /** @type {TagDictionaryEntry} */ (value);
     registerTag(entry.tag, entry.name || key, entry.type, entry.isArray, entry.eager);
 }
@@ -261,20 +268,20 @@ for (const [key, value] of Object.entries(tagDictionary)) {
  * @param {number|string} tagIdentifier The field tag ID or name
  * @returns {number} the resolved tag ID
  */
-export function resolveTag(tagIdentifier) {
+function resolveTag(tagIdentifier) {
     if (typeof tagIdentifier === 'number') {
         return tagIdentifier;
     }
-    return tags[tagIdentifier];
+    return exports.tags[tagIdentifier];
 }
 /**
  * @param {number|string} tagIdentifier The field tag ID or name
  * @returns {{ tag: number, name: string, type: string|number|undefined, isArray: boolean, eager: boolean }} the tag definition
  */
-export function getTag(tagIdentifier) {
-    return tagDefinitions[resolveTag(tagIdentifier)];
+function getTag(tagIdentifier) {
+    return exports.tagDefinitions[resolveTag(tagIdentifier)];
 }
-export const fieldTagTypes = {
+exports.fieldTagTypes = {
     256: 'SHORT',
     257: 'SHORT',
     258: 'SHORT',
@@ -332,7 +339,7 @@ export const fieldTagTypes = {
     34737: 'ASCII',
     42113: 'ASCII',
 };
-export const photometricInterpretations = {
+exports.photometricInterpretations = {
     WhiteIsZero: 0,
     BlackIsZero: 1,
     RGB: 2,
@@ -343,21 +350,21 @@ export const photometricInterpretations = {
     CIELab: 8,
     ICCLab: 9,
 };
-export const ExtraSamplesValues = {
+exports.ExtraSamplesValues = {
     Unspecified: 0,
     Assocalpha: 1,
     Unassalpha: 2,
 };
-export const LercParameters = {
+exports.LercParameters = {
     Version: 0,
     AddCompression: 1,
 };
-export const LercAddCompression = {
+exports.LercAddCompression = {
     None: 0,
     Deflate: 1,
     Zstandard: 2,
 };
-export const geoKeyNames = /** @type {const} */ ({
+exports.geoKeyNames = ({
     1024: 'GTModelTypeGeoKey',
     1025: 'GTRasterTypeGeoKey',
     1026: 'GTCitationGeoKey',
@@ -410,8 +417,9 @@ export const geoKeyNames = /** @type {const} */ ({
 /**
  * @type {Record<GeoKeyName, number>}
  */
-export const geoKeys = /** @type {Record<GeoKeyName, number>} */ ({});
-for (const [key, name] of Object.entries(geoKeyNames)) {
-    geoKeys[ /** @type {GeoKeyName} */(name)] = parseInt(key, 10);
+exports.geoKeys = ({});
+for (const [key, name] of Object.entries(exports.geoKeyNames)) {
+    exports.geoKeys[ /** @type {GeoKeyName} */(name)] = parseInt(key, 10);
 }
+//# sourceMappingURL=globals.js.map
 //# sourceMappingURL=globals.js.map

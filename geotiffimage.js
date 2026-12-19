@@ -1,13 +1,18 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
 /** @module geotiffimage */
-import { getFloat16 } from '@petamoriken/float16';
+const float16_1 = require("@petamoriken/float16");
 // @ts-expect-error
-import getAttribute from 'xml-utils/get-attribute'; // eslint-disable-line import/extensions
+const get_attribute_1 = __importDefault(require("xml-utils/get-attribute")); // eslint-disable-line import/extensions
 // @ts-expect-error
-import findTagsByName from 'xml-utils/find-tags-by-name'; // eslint-disable-line import/extensions
-import { photometricInterpretations, ExtraSamplesValues } from './globals.js';
-import { fromWhiteIsZero, fromBlackIsZero, fromPalette, fromCMYK, fromYCbCr, fromCIELab } from './rgb.js';
-import { getDecoder, getDecoderParameters } from './compression/index.js';
-import { resample, resampleInterleaved } from './resample.js';
+const find_tags_by_name_1 = __importDefault(require("xml-utils/find-tags-by-name")); // eslint-disable-line import/extensions
+const globals_js_1 = require("./globals.js");
+const rgb_js_1 = require("./rgb.js");
+const index_js_1 = require("./compression/index.js");
+const resample_js_1 = require("./resample.js");
 /** @import {DecoderWorker, TypedArray} from "./geotiff.js" */
 /** @import {ReadRasterResult} from "./geotiff.js" */
 /** @import {ReadRastersOptions} from "./geotiff.js" */
@@ -341,7 +346,7 @@ class GeoTIFFImage {
                 switch (bitsPerSample) {
                     case 16:
                         return function (offset, littleEndian) {
-                            return getFloat16(this, offset, littleEndian);
+                            return (0, float16_1.getFloat16)(this, offset, littleEndian);
                         };
                     case 32:
                         return DataView.prototype.getFloat32;
@@ -540,12 +545,12 @@ class GeoTIFFImage {
             || (height && (imageWindow[3] - imageWindow[1]) !== height)) {
             let resampled;
             if (interleave) {
-                resampled = resampleInterleaved(
+                resampled = (0, resample_js_1.resampleInterleaved)(
                 /** @type {TypedArray} */ (valueArrays), imageWindow[2] - imageWindow[0], imageWindow[3] - imageWindow[1], 
                 /** @type {number} */ (width), /** @type {number} */ (height), samples.length, resampleMethod);
             }
             else {
-                resampled = resample(
+                resampled = (0, resample_js_1.resample)(
                 /** @type {TypedArray[]} */ (valueArrays), imageWindow[2] - imageWindow[0], imageWindow[3] - imageWindow[1], 
                 /** @type {number} */ (width), /** @type {number} */ (height), resampleMethod);
             }
@@ -647,10 +652,10 @@ class GeoTIFFImage {
             }
         }
         const compression = this.fileDirectory.getValue('Compression') || 1;
-        const decoderParameters = await getDecoderParameters(compression, this.fileDirectory);
+        const decoderParameters = await (0, index_js_1.getDecoderParameters)(compression, this.fileDirectory);
         const poolOrDecoder = pool
             ? pool.bindParameters(compression, decoderParameters)
-            : await getDecoder(compression, decoderParameters);
+            : await (0, index_js_1.getDecoder)(compression, decoderParameters);
         const result = await this._readRaster(imageWindow, samples, valueArrays, interleave, poolOrDecoder, width, height, resampleMethod, signal);
         return result;
     }
@@ -693,10 +698,10 @@ class GeoTIFFImage {
             throw new Error('Invalid subsets');
         }
         const pi = this.fileDirectory.getValue('PhotometricInterpretation');
-        if (pi === photometricInterpretations.RGB) {
+        if (pi === globals_js_1.photometricInterpretations.RGB) {
             let s = [0, 1, 2];
             const extraSamples = this.fileDirectory.getValue('ExtraSamples');
-            if (extraSamples && extraSamples[0] !== ExtraSamplesValues.Unspecified && enableAlpha) {
+            if (extraSamples && extraSamples[0] !== globals_js_1.ExtraSamplesValues.Unspecified && enableAlpha) {
                 s = [];
                 const bitsPerSample = this.fileDirectory.getValue('BitsPerSample') || [];
                 for (let i = 0; i < bitsPerSample.length; i += 1) {
@@ -716,16 +721,16 @@ class GeoTIFFImage {
         }
         let samples;
         switch (pi) {
-            case photometricInterpretations.WhiteIsZero:
-            case photometricInterpretations.BlackIsZero:
-            case photometricInterpretations.Palette:
+            case globals_js_1.photometricInterpretations.WhiteIsZero:
+            case globals_js_1.photometricInterpretations.BlackIsZero:
+            case globals_js_1.photometricInterpretations.Palette:
                 samples = [0];
                 break;
-            case photometricInterpretations.CMYK:
+            case globals_js_1.photometricInterpretations.CMYK:
                 samples = [0, 1, 2, 3];
                 break;
-            case photometricInterpretations.YCbCr:
-            case photometricInterpretations.CIELab:
+            case globals_js_1.photometricInterpretations.YCbCr:
+            case globals_js_1.photometricInterpretations.CIELab:
                 samples = [0, 1, 2];
                 break;
             default:
@@ -747,23 +752,23 @@ class GeoTIFFImage {
         const max = 2 ** this.getBitsPerSample(0);
         let data;
         switch (pi) {
-            case photometricInterpretations.WhiteIsZero:
-                data = fromWhiteIsZero(raster, max);
+            case globals_js_1.photometricInterpretations.WhiteIsZero:
+                data = (0, rgb_js_1.fromWhiteIsZero)(raster, max);
                 break;
-            case photometricInterpretations.BlackIsZero:
-                data = fromBlackIsZero(raster, max);
+            case globals_js_1.photometricInterpretations.BlackIsZero:
+                data = (0, rgb_js_1.fromBlackIsZero)(raster, max);
                 break;
-            case photometricInterpretations.Palette:
-                data = fromPalette(raster, /** @type {Uint16Array} */ (await fileDirectory.loadValue('ColorMap')));
+            case globals_js_1.photometricInterpretations.Palette:
+                data = (0, rgb_js_1.fromPalette)(raster, /** @type {Uint16Array} */ (await fileDirectory.loadValue('ColorMap')));
                 break;
-            case photometricInterpretations.CMYK:
-                data = fromCMYK(raster);
+            case globals_js_1.photometricInterpretations.CMYK:
+                data = (0, rgb_js_1.fromCMYK)(raster);
                 break;
-            case photometricInterpretations.YCbCr:
-                data = fromYCbCr(raster);
+            case globals_js_1.photometricInterpretations.YCbCr:
+                data = (0, rgb_js_1.fromYCbCr)(raster);
                 break;
-            case photometricInterpretations.CIELab:
-                data = fromCIELab(raster);
+            case globals_js_1.photometricInterpretations.CIELab:
+                data = (0, rgb_js_1.fromCIELab)(raster);
                 break;
             default:
                 throw new Error('Unsupported photometric interpretation.');
@@ -828,16 +833,16 @@ class GeoTIFFImage {
         }
         const string = await this.fileDirectory.loadValue('GDAL_METADATA');
         /** @type {Array<{inner: unknown}>} */
-        let items = findTagsByName(string, 'Item');
+        let items = (0, find_tags_by_name_1.default)(string, 'Item');
         if (sample === null) {
-            items = items.filter((item) => getAttribute(item, 'sample') === undefined);
+            items = items.filter((item) => (0, get_attribute_1.default)(item, 'sample') === undefined);
         }
         else {
-            items = items.filter((item) => Number(getAttribute(item, 'sample')) === sample);
+            items = items.filter((item) => Number((0, get_attribute_1.default)(item, 'sample')) === sample);
         }
         for (let i = 0; i < items.length; ++i) {
             const item = items[i];
-            metadata[getAttribute(item, 'name')] = item.inner;
+            metadata[(0, get_attribute_1.default)(item, 'name')] = item.inner;
         }
         return metadata;
     }
@@ -976,5 +981,6 @@ class GeoTIFFImage {
         }
     }
 }
-export default GeoTIFFImage;
+exports.default = GeoTIFFImage;
+//# sourceMappingURL=geotiffimage.js.map
 //# sourceMappingURL=geotiffimage.js.map

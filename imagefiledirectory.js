@@ -1,5 +1,11 @@
-import DataSlice from './dataslice.js';
-import { fieldTypes, geoKeyNames, tagDefinitions, resolveTag, getFieldTypeSize, } from './globals.js';
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.ImageFileDirectoryParser = exports.ImageFileDirectory = void 0;
+const dataslice_js_1 = __importDefault(require("./dataslice.js"));
+const globals_js_1 = require("./globals.js");
 /**
  * Allocates an appropriate TypedArray based on the TIFF field type.
  * @param {number} fieldType - TIFF field type constant from fieldTypes
@@ -9,33 +15,33 @@ import { fieldTypes, geoKeyNames, tagDefinitions, resolveTag, getFieldTypeSize, 
  */
 function getArrayForSamples(fieldType, count) {
     switch (fieldType) {
-        case fieldTypes.BYTE:
-        case fieldTypes.ASCII:
-        case fieldTypes.UNDEFINED:
+        case globals_js_1.fieldTypes.BYTE:
+        case globals_js_1.fieldTypes.ASCII:
+        case globals_js_1.fieldTypes.UNDEFINED:
             return new Uint8Array(count);
-        case fieldTypes.SBYTE:
+        case globals_js_1.fieldTypes.SBYTE:
             return new Int8Array(count);
-        case fieldTypes.SHORT:
+        case globals_js_1.fieldTypes.SHORT:
             return new Uint16Array(count);
-        case fieldTypes.SSHORT:
+        case globals_js_1.fieldTypes.SSHORT:
             return new Int16Array(count);
-        case fieldTypes.LONG:
-        case fieldTypes.IFD:
+        case globals_js_1.fieldTypes.LONG:
+        case globals_js_1.fieldTypes.IFD:
             return new Uint32Array(count);
-        case fieldTypes.SLONG:
+        case globals_js_1.fieldTypes.SLONG:
             return new Int32Array(count);
-        case fieldTypes.LONG8:
-        case fieldTypes.IFD8:
+        case globals_js_1.fieldTypes.LONG8:
+        case globals_js_1.fieldTypes.IFD8:
             return new Array(count);
-        case fieldTypes.SLONG8:
+        case globals_js_1.fieldTypes.SLONG8:
             return new Array(count);
-        case fieldTypes.RATIONAL:
+        case globals_js_1.fieldTypes.RATIONAL:
             return new Uint32Array(count * 2);
-        case fieldTypes.SRATIONAL:
+        case globals_js_1.fieldTypes.SRATIONAL:
             return new Int32Array(count * 2);
-        case fieldTypes.FLOAT:
+        case globals_js_1.fieldTypes.FLOAT:
             return new Float32Array(count);
-        case fieldTypes.DOUBLE:
+        case globals_js_1.fieldTypes.DOUBLE:
             return new Float64Array(count);
         default:
             throw new RangeError(`Invalid field type: ${fieldType}`);
@@ -50,33 +56,33 @@ function getArrayForSamples(fieldType, count) {
  */
 function getDataSliceReader(dataSlice, fieldType) {
     switch (fieldType) {
-        case fieldTypes.BYTE:
-        case fieldTypes.ASCII:
-        case fieldTypes.UNDEFINED:
+        case globals_js_1.fieldTypes.BYTE:
+        case globals_js_1.fieldTypes.ASCII:
+        case globals_js_1.fieldTypes.UNDEFINED:
             return dataSlice.readUint8;
-        case fieldTypes.SBYTE:
+        case globals_js_1.fieldTypes.SBYTE:
             return dataSlice.readInt8;
-        case fieldTypes.SHORT:
+        case globals_js_1.fieldTypes.SHORT:
             return dataSlice.readUint16;
-        case fieldTypes.SSHORT:
+        case globals_js_1.fieldTypes.SSHORT:
             return dataSlice.readInt16;
-        case fieldTypes.LONG:
-        case fieldTypes.IFD:
+        case globals_js_1.fieldTypes.LONG:
+        case globals_js_1.fieldTypes.IFD:
             return dataSlice.readUint32;
-        case fieldTypes.SLONG:
+        case globals_js_1.fieldTypes.SLONG:
             return dataSlice.readInt32;
-        case fieldTypes.LONG8:
-        case fieldTypes.IFD8:
+        case globals_js_1.fieldTypes.LONG8:
+        case globals_js_1.fieldTypes.IFD8:
             return dataSlice.readUint64;
-        case fieldTypes.SLONG8:
+        case globals_js_1.fieldTypes.SLONG8:
             return dataSlice.readInt64;
-        case fieldTypes.RATIONAL:
+        case globals_js_1.fieldTypes.RATIONAL:
             return dataSlice.readUint32;
-        case fieldTypes.SRATIONAL:
+        case globals_js_1.fieldTypes.SRATIONAL:
             return dataSlice.readInt32;
-        case fieldTypes.FLOAT:
+        case globals_js_1.fieldTypes.FLOAT:
             return dataSlice.readFloat32;
-        case fieldTypes.DOUBLE:
+        case globals_js_1.fieldTypes.DOUBLE:
             return dataSlice.readFloat64;
         default:
             throw new RangeError(`Invalid field type: ${fieldType}`);
@@ -116,10 +122,10 @@ function getDataSliceReader(dataSlice, fieldType) {
  * @returns {import('./geotiff.js').TypedArray|Array<number>|string|number} The decoded value(s)
  */
 function getValues(outValues = null, readMethod, dataSlice, fieldType, count, offset, isArray = false) {
-    const fieldTypeLength = getFieldTypeSize(fieldType);
+    const fieldTypeLength = (0, globals_js_1.getFieldTypeSize)(fieldType);
     const values = outValues || getArrayForSamples(fieldType, count);
     // const readMethod = getDataSliceReader(dataSlice, fieldType);
-    const isRational = (fieldType === fieldTypes.RATIONAL || fieldType === fieldTypes.SRATIONAL);
+    const isRational = (fieldType === globals_js_1.fieldTypes.RATIONAL || fieldType === globals_js_1.fieldTypes.SRATIONAL);
     // normal fields
     if (!isRational) {
         for (let i = 0; i < count; ++i) {
@@ -133,7 +139,7 @@ function getValues(outValues = null, readMethod, dataSlice, fieldType, count, of
             values[i + 1] = readMethod.call(dataSlice, offset + ((i * fieldTypeLength) + 4));
         }
     }
-    if (fieldType === fieldTypes.ASCII) {
+    if (fieldType === globals_js_1.fieldTypes.ASCII) {
         return new TextDecoder('utf-8').decode(/** @type {Uint8Array} */ (values));
     }
     if (count === 1 && !isArray && !isRational) {
@@ -162,7 +168,7 @@ class DeferredArray {
         this.fieldType = fieldType;
         this.length = length;
         this.data = getArrayForSamples(fieldType, length);
-        this.itemSize = getFieldTypeSize(fieldType);
+        this.itemSize = (0, globals_js_1.getFieldTypeSize)(fieldType);
         this.maskBitmap = new Uint8Array(Math.ceil(length / 8));
         this.fetchIndexPromises = new Map();
         this.fullFetchPromise = null;
@@ -178,7 +184,7 @@ class DeferredArray {
                     offset: this.arrayOffset,
                     length: this.itemSize * this.length,
                 }]).then((data) => {
-                const dataSlice = new DataSlice(data[0], this.arrayOffset, true, false);
+                const dataSlice = new dataslice_js_1.default(data[0], this.arrayOffset, true, false);
                 const result = getValues(this.data, getDataSliceReader(dataSlice, this.fieldType), dataSlice, this.fieldType, this.length, this.arrayOffset, true);
                 // Mark all items as loaded in the bitmap
                 this.maskBitmap.fill(0xFF);
@@ -210,7 +216,7 @@ class DeferredArray {
                         offset,
                         length: this.itemSize,
                     }]).then((data) => {
-                    const dataSlice = new DataSlice(data[0], this.arrayOffset + (index * this.itemSize), true, false);
+                    const dataSlice = new dataslice_js_1.default(data[0], this.arrayOffset + (index * this.itemSize), true, false);
                     const readMethod = getDataSliceReader(dataSlice, this.fieldType);
                     const value = readMethod.call(dataSlice, offset);
                     this.data[index] = value;
@@ -225,7 +231,7 @@ class DeferredArray {
         return this.data[index];
     }
 }
-export class ImageFileDirectory {
+class ImageFileDirectory {
     /**
      * Create an ImageFileDirectory.
      * @param {Map<string|number, number|string|Array<number|string>>} actualizedFields the file directory,
@@ -247,7 +253,7 @@ export class ImageFileDirectory {
      * @returns {boolean} whether the field exists (actualized or deferred)
      */
     hasTag(tagIdentifier) {
-        const tag = resolveTag(tagIdentifier);
+        const tag = (0, globals_js_1.resolveTag)(tagIdentifier);
         return this.actualizedFields.has(tag) || this.deferredFields.has(tag) || this.deferredArrays.has(tag);
     }
     /**
@@ -260,9 +266,9 @@ export class ImageFileDirectory {
      * @throws {Error} If the tag is deferred and requires asynchronous loading
      */
     getValue(tagIdentifier) {
-        const tag = resolveTag(tagIdentifier);
+        const tag = (0, globals_js_1.resolveTag)(tagIdentifier);
         if (this.deferredFields.has(tag) || this.deferredArrays.has(tag)) {
-            const tagDef = tagDefinitions[tag];
+            const tagDef = globals_js_1.tagDefinitions[tag];
             const tagName = tagDef?.name || `Tag${tag}`;
             throw new Error(`Field '${tagName}' (${tag}) is deferred. Use loadValue() to load it asynchronously.`);
         }
@@ -279,7 +285,7 @@ export class ImageFileDirectory {
      *   the field value, or undefined if it does not exist
      */
     async loadValue(tagIdentifier) {
-        const tag = resolveTag(tagIdentifier);
+        const tag = (0, globals_js_1.resolveTag)(tagIdentifier);
         if (this.actualizedFields.has(tag)) {
             return /** @type {any} */ (this.actualizedFields.get(tag));
         }
@@ -316,7 +322,7 @@ export class ImageFileDirectory {
      * @returns {Promise<number|string|bigint|undefined>} the field value at the given index, or undefined if it does not exist
      */
     async loadValueIndexed(tagIdentifier, index) {
-        const tag = resolveTag(tagIdentifier);
+        const tag = (0, globals_js_1.resolveTag)(tagIdentifier);
         if (this.actualizedFields.has(tag)) {
             const value = this.actualizedFields.get(tag);
             return /** @type {any} */ (value)[index];
@@ -349,7 +355,7 @@ export class ImageFileDirectory {
         /** @type {Partial<Record<import('./globals.js').GeoKeyName, *>>} */
         const geoKeyDirectory = {};
         for (let i = 4; i <= rawGeoKeyDirectory[3] * 4; i += 4) {
-            const key = ( /** @type {Record<number, import('./globals.js').GeoKeyName>} */(geoKeyNames))[rawGeoKeyDirectory[i]];
+            const key = ( /** @type {Record<number, import('./globals.js').GeoKeyName>} */(globals_js_1.geoKeyNames))[rawGeoKeyDirectory[i]];
             const location = /** @type {import('./globals.js').EagerTag} */ (rawGeoKeyDirectory[i + 1]) || null;
             const count = rawGeoKeyDirectory[i + 2];
             const offset = rawGeoKeyDirectory[i + 3];
@@ -380,17 +386,18 @@ export class ImageFileDirectory {
         /** @type {Record<string, unknown>} */
         const obj = {};
         for (const [tag, value] of this.actualizedFields.entries()) {
-            const tagDefinition = typeof tag === 'number' ? tagDefinitions[tag] : undefined;
+            const tagDefinition = typeof tag === 'number' ? globals_js_1.tagDefinitions[tag] : undefined;
             const tagName = tagDefinition ? tagDefinition.name : `Tag${tag}`;
             obj[tagName] = value;
         }
         return obj;
     }
 }
+exports.ImageFileDirectory = ImageFileDirectory;
 /**
  * Parser for Image File Directories (IFDs).
  */
-export class ImageFileDirectoryParser {
+class ImageFileDirectoryParser {
     /**
      * @param {import("./source/basesource.js").BaseSource} source the data source to fetch from
      * @param {boolean} littleEndian the endianness of the file
@@ -413,7 +420,7 @@ export class ImageFileDirectoryParser {
      */
     async getSlice(offset, length) {
         const fallbackLength = this.bigTiff ? 4048 : 1024;
-        return new DataSlice((await this.source.fetch([
+        return new dataslice_js_1.default((await this.source.fetch([
             {
                 offset,
                 length: typeof length !== 'undefined' ? length : fallbackLength,
@@ -455,10 +462,10 @@ export class ImageFileDirectoryParser {
             let fieldValues = null;
             let deferredFieldValues = null;
             let deferredArray = null;
-            const fieldTypeLength = getFieldTypeSize(fieldType);
+            const fieldTypeLength = (0, globals_js_1.getFieldTypeSize)(fieldType);
             const valueOffset = i + (this.bigTiff ? 12 : 8);
-            const isArray = tagDefinitions[fieldTag]?.isArray;
-            const eager = tagDefinitions[fieldTag]?.eager || this.eager;
+            const isArray = globals_js_1.tagDefinitions[fieldTag]?.isArray;
+            const eager = globals_js_1.tagDefinitions[fieldTag]?.eager || this.eager;
             // check whether the value is directly encoded in the tag or refers to a
             // different external byte range
             if (fieldTypeLength * typeCount <= (this.bigTiff ? 8 : 4)) {
@@ -467,7 +474,7 @@ export class ImageFileDirectoryParser {
             else {
                 // resolve the reference to the actual byte range
                 const actualOffset = dataSlice.readOffset(valueOffset);
-                const length = getFieldTypeSize(fieldType) * typeCount;
+                const length = (0, globals_js_1.getFieldTypeSize)(fieldType) * typeCount;
                 // check, whether we actually cover the referenced byte range
                 if (dataSlice.covers(actualOffset, length)) {
                     fieldValues = getValues(getArrayForSamples(fieldType, typeCount), getDataSliceReader(dataSlice, fieldType), dataSlice, fieldType, typeCount, actualOffset, isArray);
@@ -503,4 +510,6 @@ export class ImageFileDirectoryParser {
         return new ImageFileDirectory(actualizedFields, deferredFields, deferredArrays, nextIFDByteOffset);
     }
 }
+exports.ImageFileDirectoryParser = ImageFileDirectoryParser;
+//# sourceMappingURL=imagefiledirectory.js.map
 //# sourceMappingURL=imagefiledirectory.js.map

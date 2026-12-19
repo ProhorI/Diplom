@@ -1,43 +1,49 @@
-export declare function assign<T extends Record<string, unknown>, S extends Record<string, unknown>>(target: T, source: S): T & S;
-export declare function chunk<T>(iterable: ArrayLike<T>, length: number): T[][];
-export declare function endsWith(string: string, expectedEnding: string): boolean;
-export declare function forEach<T>(iterable: ArrayLike<T>, func: (item: T, index: number) => void): void;
-export declare function invert<K extends string | number, V extends string | number>(oldObj: Record<K, V>): Record<V, K>;
-export declare function range(n: number): number[];
-export declare function times<T>(numTimes: number, func: (index: number) => T): T[];
-export declare function toArray<T>(iterable: ArrayLike<T>): T[];
-export declare function toArrayRecursively(input: unknown): unknown;
+export function assign(target: any, source: any): any;
+export function chunk(iterable: any, length: any): any[][];
+export function endsWith(string: any, expectedEnding: any): boolean;
+export function forEach(iterable: any, func: any): void;
+export function invert(oldObj: any): {};
+export function range(n: any): number[];
+export function times(numTimes: any, func: any): any[];
+export function toArray(iterable: any): any[];
+export function toArrayRecursively(input: any): any;
 /** Copied from https://github.com/academia-de-codigo/parse-content-range-header/blob/master/index.js */
-export declare function parseContentRange(headerValue: string): null | {
+export function parseContentRange(headerValue: any): {
     unit: string | null;
-    first: number | null;
-    last: number | null;
+    first: number;
+    last: number;
     length: number | null;
-};
+} | {
+    unit: string | null;
+    first: null;
+    last: null;
+    length: number | null;
+} | null;
 /**
  * Promisified wrapper around 'setTimeout' to allow 'await'
  * @param {number} [milliseconds]
  * @returns {Promise<void>}
  */
-export declare function wait(milliseconds?: number): Promise<void>;
-export declare function zip<T, U>(a: Iterable<T>, b: Iterable<U>): [T, U][];
-export declare class AbortError extends Error {
-    signal?: AbortSignal;
+export function wait(milliseconds?: number): Promise<void>;
+export function zip(a: any, b: any): any[][];
+export function isTypedFloatArray(input: any): boolean;
+export function isTypedIntArray(input: any): boolean;
+export function isTypedUintArray(input: any): boolean;
+export class AbortError extends Error {
     constructor(...args: any[]);
+    signal: any;
 }
-export declare class CustomAggregateError extends Error {
-    errors: Error[];
-    constructor(errors: Error[], message: string);
+export class CustomAggregateError extends Error {
+    constructor(errors: any, message: any);
+    errors: any;
+    message: any;
 }
-export declare const AggregateError: typeof CustomAggregateError;
-export declare function isTypedFloatArray(input: unknown): input is Float32Array | Float64Array;
-export declare function isTypedIntArray(input: unknown): input is Int8Array | Int16Array | Int32Array;
-export declare function isTypedUintArray(input: unknown): input is Uint8Array | Uint16Array | Uint32Array | Uint8ClampedArray;
-export declare const typeMap: {
-    Float64Array: Float64ArrayConstructor;
-    Float32Array: Float32ArrayConstructor;
-    Uint32Array: Uint32ArrayConstructor;
-    Uint16Array: Uint16ArrayConstructor;
-    Uint8Array: Uint8ArrayConstructor;
-};
+export const AggregateError: typeof CustomAggregateError;
+export namespace typeMap {
+    let Float64Array: Float64ArrayConstructor;
+    let Float32Array: Float32ArrayConstructor;
+    let Uint32Array: Uint32ArrayConstructor;
+    let Uint16Array: Uint16ArrayConstructor;
+    let Uint8Array: Uint8ArrayConstructor;
+}
 //# sourceMappingURL=utils.d.ts.map

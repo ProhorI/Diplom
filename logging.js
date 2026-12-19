@@ -1,3 +1,13 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.setLogger = setLogger;
+exports.debug = debug;
+exports.log = log;
+exports.info = info;
+exports.warn = warn;
+exports.error = error;
+exports.time = time;
+exports.timeEnd = timeEnd;
 /**
  * A no-op logger
  */
@@ -21,35 +31,36 @@ let LOGGER = new DummyLogger();
 /**
  * @param {DummyLogger} logger the new logger. e.g `console`
  */
-export function setLogger(logger = new DummyLogger()) {
+function setLogger(logger = new DummyLogger()) {
     LOGGER = logger;
 }
 /** @param {...unknown} args */
-export function debug(...args) {
+function debug(...args) {
     return LOGGER.debug(...args);
 }
 /** @param {...unknown} args */
-export function log(...args) {
+function log(...args) {
     return LOGGER.log(...args);
 }
 /** @param {...unknown} args */
-export function info(...args) {
+function info(...args) {
     return LOGGER.info(...args);
 }
 /** @param {...unknown} args */
-export function warn(...args) {
+function warn(...args) {
     return LOGGER.warn(...args);
 }
 /** @param {...unknown} args */
-export function error(...args) {
+function error(...args) {
     return LOGGER.error(...args);
 }
 /** @param {...unknown} args */
-export function time(...args) {
+function time(...args) {
     return LOGGER.time(...args);
 }
 /** @param {...unknown} args */
-export function timeEnd(...args) {
+function timeEnd(...args) {
     return LOGGER.timeEnd(...args);
 }
+//# sourceMappingURL=logging.js.map
 //# sourceMappingURL=logging.js.map

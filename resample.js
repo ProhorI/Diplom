@@ -1,3 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.resampleNearest = resampleNearest;
+exports.resampleBilinear = resampleBilinear;
+exports.resample = resample;
+exports.resampleNearestInterleaved = resampleNearestInterleaved;
+exports.resampleBilinearInterleaved = resampleBilinearInterleaved;
+exports.resampleInterleaved = resampleInterleaved;
 /**
  * @module resample
  */
@@ -19,7 +27,7 @@ function copyNewSize(array, width, height, samplesPerPixel = 1) {
  * @param {number} outHeight The desired height of the output rasters
  * @returns {import("./geotiff.js").TypedArray[]} The resampled rasters
  */
-export function resampleNearest(valueArrays, inWidth, inHeight, outWidth, outHeight) {
+function resampleNearest(valueArrays, inWidth, inHeight, outWidth, outHeight) {
     const relX = inWidth / outWidth;
     const relY = inHeight / outHeight;
     return valueArrays.map((array) => {
@@ -54,7 +62,7 @@ function lerp(v0, v1, t) {
  * @param {number} outHeight The desired height of the output rasters
  * @returns {import("./geotiff.js").TypedArray[]} The resampled rasters
  */
-export function resampleBilinear(valueArrays, inWidth, inHeight, outWidth, outHeight) {
+function resampleBilinear(valueArrays, inWidth, inHeight, outWidth, outHeight) {
     const relX = inWidth / outWidth;
     const relY = inHeight / outHeight;
     return valueArrays.map((array) => {
@@ -89,7 +97,7 @@ export function resampleBilinear(valueArrays, inWidth, inHeight, outWidth, outHe
  * @param {string} [method = 'nearest'] The desired resampling method
  * @returns {import("./geotiff.js").TypedArray[]} The resampled rasters
  */
-export function resample(valueArrays, inWidth, inHeight, outWidth, outHeight, method = 'nearest') {
+function resample(valueArrays, inWidth, inHeight, outWidth, outHeight, method = 'nearest') {
     switch (method.toLowerCase()) {
         case 'nearest':
             return resampleNearest(valueArrays, inWidth, inHeight, outWidth, outHeight);
@@ -111,7 +119,7 @@ export function resample(valueArrays, inWidth, inHeight, outWidth, outHeight, me
  *                         interleaved data
  * @returns {import("./geotiff.js").TypedArray} The resampled raster
  */
-export function resampleNearestInterleaved(valueArray, inWidth, inHeight, outWidth, outHeight, samples) {
+function resampleNearestInterleaved(valueArray, inWidth, inHeight, outWidth, outHeight, samples) {
     const relX = inWidth / outWidth;
     const relY = inHeight / outHeight;
     const newArray = copyNewSize(valueArray, outWidth, outHeight, samples);
@@ -138,7 +146,7 @@ export function resampleNearestInterleaved(valueArray, inWidth, inHeight, outWid
  *                         interleaved data
  * @returns {import("./geotiff.js").TypedArray} The resampled raster
  */
-export function resampleBilinearInterleaved(valueArray, inWidth, inHeight, outWidth, outHeight, samples) {
+function resampleBilinearInterleaved(valueArray, inWidth, inHeight, outWidth, outHeight, samples) {
     const relX = inWidth / outWidth;
     const relY = inHeight / outHeight;
     const newArray = copyNewSize(valueArray, outWidth, outHeight, samples);
@@ -175,7 +183,7 @@ export function resampleBilinearInterleaved(valueArray, inWidth, inHeight, outWi
  * @param {string} [method = 'nearest'] The desired resampling method
  * @returns {import("./geotiff.js").TypedArray} The resampled rasters
  */
-export function resampleInterleaved(valueArray, inWidth, inHeight, outWidth, outHeight, samples, method = 'nearest') {
+function resampleInterleaved(valueArray, inWidth, inHeight, outWidth, outHeight, samples, method = 'nearest') {
     switch (method.toLowerCase()) {
         case 'nearest':
             return resampleNearestInterleaved(valueArray, inWidth, inHeight, outWidth, outHeight, samples);
@@ -186,4 +194,5 @@ export function resampleInterleaved(valueArray, inWidth, inHeight, outWidth, out
             throw new Error(`Unsupported resampling method: '${method}'`);
     }
 }
+//# sourceMappingURL=resample.js.map
 //# sourceMappingURL=resample.js.map

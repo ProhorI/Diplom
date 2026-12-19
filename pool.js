@@ -1,5 +1,10 @@
-import { getDecoder, preferWorker } from './compression/index.js';
-import create from './worker/create.js';
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const index_js_1 = require("./compression/index.js");
+const create_js_1 = __importDefault(require("./worker/create.js"));
 const defaultPoolSize = typeof navigator !== 'undefined' ? (navigator.hardwareConcurrency || 2) : 2;
 /**
  * @module pool
@@ -108,7 +113,7 @@ class Pool {
      * }
      * ```
      */
-    constructor(size = defaultPoolSize, createWorker = create) {
+    constructor(size = defaultPoolSize, createWorker = create_js_1.default) {
         this.workerWrappers = null;
         if (size) {
             this.workerWrappers = (async () => {
@@ -131,7 +136,7 @@ class Pool {
     bindParameters(compression, decoderParameters) {
         return {
             decode: async (buffer) => {
-                if (preferWorker(compression) && this.workerWrappers) {
+                if ((0, index_js_1.preferWorker)(compression) && this.workerWrappers) {
                     // select the worker with the lowest jobCount
                     const workerWrapper = (await this.workerWrappers).reduce((a, b) => {
                         return a.getJobCount() < b.getJobCount() ? a : b;
@@ -140,7 +145,7 @@ class Pool {
                     return decoded;
                 }
                 else {
-                    const decoder = await getDecoder(compression, decoderParameters);
+                    const decoder = await (0, index_js_1.getDecoder)(compression, decoderParameters);
                     return decoder.decode(buffer);
                 }
             },
@@ -155,5 +160,6 @@ class Pool {
         }
     }
 }
-export default Pool;
+exports.default = Pool;
+//# sourceMappingURL=pool.js.map
 //# sourceMappingURL=pool.js.map

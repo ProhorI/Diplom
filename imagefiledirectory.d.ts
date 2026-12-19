@@ -109,11 +109,11 @@ declare class DeferredArray {
     littleEndian: boolean;
     fieldType: import("./globals.js").FieldType;
     length: number;
-    data: import("./geotiff.js").TypedArray | number[];
+    data: number[] | import("./geotiff.js").TypedArray;
     itemSize: number;
     maskBitmap: Uint8Array<ArrayBuffer>;
     fetchIndexPromises: Map<any, any>;
-    fullFetchPromise: Promise<Uint8Array<ArrayBufferLike> | Int8Array<ArrayBufferLike> | Uint16Array<ArrayBufferLike> | Int16Array<ArrayBufferLike> | Uint32Array<ArrayBufferLike> | Int32Array<ArrayBufferLike> | Float32Array<ArrayBufferLike> | Float64Array<ArrayBufferLike> | number[]> | null;
+    fullFetchPromise: Promise<number[] | Uint8Array<ArrayBufferLike> | Int8Array<ArrayBufferLike> | Uint16Array<ArrayBufferLike> | Int16Array<ArrayBufferLike> | Uint32Array<ArrayBufferLike> | Int32Array<ArrayBufferLike> | Float32Array<ArrayBufferLike> | Float64Array<ArrayBufferLike>> | null;
     /**
      * Loads all values in the deferred array at once.
      * Subsequent calls return the same promise to avoid redundant fetches.

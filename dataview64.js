@@ -1,5 +1,7 @@
-import { getFloat16 } from '@petamoriken/float16';
-export default class DataView64 {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const float16_1 = require("@petamoriken/float16");
+class DataView64 {
     /**
      * @param {ArrayBufferLike} arrayBuffer
      */
@@ -115,7 +117,7 @@ export default class DataView64 {
      * @returns {number}
      */
     getFloat16(offset, littleEndian) {
-        return getFloat16(this._dataView, offset, littleEndian);
+        return (0, float16_1.getFloat16)(this._dataView, offset, littleEndian);
     }
     /**
      * @param {number} offset
@@ -134,4 +136,6 @@ export default class DataView64 {
         return this._dataView.getFloat64(offset, littleEndian);
     }
 }
+exports.default = DataView64;
+//# sourceMappingURL=dataview64.js.map
 //# sourceMappingURL=dataview64.js.map
